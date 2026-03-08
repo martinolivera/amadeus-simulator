@@ -17,7 +17,7 @@
  * - Decodificación de códigos (DAC, DNA)
  * 
  * Emulador educativo de terminal de GDS
- * v1.0
+ * v1.1.1 - Mejoras PRIORIDAD 1
  */
 
 class AmadeusSimulator {
@@ -407,14 +407,17 @@ Ejemplo: SS1 (selecciona el primer vuelo)
         });
 
         this.addOutput('response', `
- SEGMENTO VENDIDO
- 
- ${this.airlines[flightData.airline]} ${flightData.airline}${flightData.flight}
- ${this.airports[flightData.origin]} (${flightData.origin}) → ${this.airports[flightData.destination]} (${flightData.destination})
- FECHA: ${flightData.date}
- ESTADO: HK (CONFIRMADO)
- 
- TOTAL SEGMENTOS EN PNR: ${this.segments.length}
+ ┌─ CONFIRMACIÓN DE VENTA HK ─────────────────────────┐
+ │                                                     │
+ │ VUELO:      ${this.airlines[flightData.airline]} ${flightData.airline}${flightData.flight.padEnd(5)}
+ │ RUTA:       ${flightData.origin} → ${flightData.destination}
+ │ FECHA:      ${flightData.date}
+ │ CLASE:      ECONOMY (Y)
+ │ STATUS:     HK ✓ CONFIRMADO
+ │                                                     │
+ │ SEGMENTO EN PNR: ${this.segments.length}
+ │                                                     │
+ └─────────────────────────────────────────────────────┘
         `);
     }
 
@@ -424,24 +427,40 @@ Ejemplo: SS1 (selecciona el primer vuelo)
             return;
         }
 
-        // Parsear diferentes formatos de nominación
-        const singlePax = /^NM1([A-Z]+)\/([A-Z\s]+)(.*)$/;
+        /**
+         * Parsear diferentes formatos de nominación con soporte mejorado para menores
+         * Formatos soportados:
+         * - NM1FISCHER/VALERIA - Adulto simple
+         * - NM2PEREZ/JOSE/MARIA - Dos adultos mismo apellido
+         * - NM1PEREZ/JUAN(CHD/12MAR06) - Adulto con menor especificando edad
+         * - NM1PEREZ/JUAN(INF/ANA) - Adulto con infante sin edad
+         * - NM1PEREZ/MARIA(CHD/08DEC19) - Menor acompañado especificando edad
+         */
+        
+        // Regex mejorada para soportar CHD/INF con fechas de nacimiento
+        const singlePax = /^NM1([A-Z]+)\/([A-Z\s]+)(?:\(([A-Z]+)\/([^)]*)\))?(.*)$/;
         const twoPax = /^NM2([A-Z]+)\/([A-Z\s]+)\/([A-Z\s]+)(.*)$/;
 
         let match = command.match(singlePax);
         if (match) {
             const lastName = match[1];
             const firstName = match[2].trim();
-            const extra = match[3];
+            const typeIndicator = match[3]; // CHD, INF, etc
+            const ageData = match[4]; // Edad o nombre del infante
+            const extra = match[5];
 
-            let passengerType = 'ADT'; // Adult
+            let passengerType = 'ADT'; // Default: Adult
+            let ageInfo = null;
             let infantName = null;
 
-            if (extra.includes('(INF') || extra.includes('(CHD)')) {
-                passengerType = extra.includes('CHD') ? 'CHD' : 'ADT';
-                const infantMatch = extra.match(/\(INF[\/]?([A-Z\s]*)\)/);
-                if (infantMatch) {
-                    infantName = infantMatch[1];
+            // Procesar indicador de tipo de pasajero
+            if (typeIndicator) {
+                if (typeIndicator === 'CHD') {
+                    passengerType = 'CHD'; // Child
+                    ageInfo = this.parseAgeData(ageData);
+                } else if (typeIndicator === 'INF') {
+                    passengerType = 'INF'; // Infant
+                    infantName = ageData.trim();
                 }
             }
 
@@ -449,19 +468,30 @@ Ejemplo: SS1 (selecciona el primer vuelo)
                 lastName,
                 firstName,
                 type: passengerType,
+                age: ageInfo,
                 infantName
             });
 
-            this.addOutput('response', `
+            // Formatear salida con información de edad si existe
+            let outputText = `
  PASAJERO NOMINADO
  
  LÍNEA: ${this.passengers.length}
  NOMBRE: ${lastName}/${firstName}
- TIPO: ${passengerType}
-            ${infantName ? `INFANTE: ${infantName}` : ''}
- 
+ TIPO: ${passengerType}`;
+            
+            if (ageInfo) {
+                outputText += `\n FECHA NAC: ${ageInfo}`;
+            }
+            if (infantName) {
+                outputText += `\n INFANTE: ${infantName}`;
+            }
+            
+            outputText += `\n 
  TOTAL PASAJEROS: ${this.passengers.length}
-            `);
+            `;
+
+            this.addOutput('response', outputText);
             return;
         }
 
@@ -472,15 +502,25 @@ Ejemplo: SS1 (selecciona el primer vuelo)
             const firstName2 = match[3].trim();
             const extra = match[4];
 
-            const type1 = 'ADT';
-            const type2 = extra.includes('CHD') ? 'CHD' : 'ADT';
+            let type1 = 'ADT';
+            let type2 = 'ADT';
+            let age2Info = null;
+
+            // Detectar si el segundo pasajero es menor
+            if (extra.includes('CHD')) {
+                type2 = 'CHD';
+                const ageMatch = extra.match(/CHD\/([^)]*)/);
+                if (ageMatch) {
+                    age2Info = this.parseAgeData(ageMatch[1]);
+                }
+            }
 
             this.passengers.push(
                 { lastName, firstName: firstName1, type: type1 },
-                { lastName, firstName: firstName2, type: type2 }
+                { lastName, firstName: firstName2, type: type2, age: age2Info }
             );
 
-            this.addOutput('response', `
+            let outputText = `
  PASAJEROS NOMINADOS
  
  LÍNEA: 1
@@ -489,18 +529,51 @@ Ejemplo: SS1 (selecciona el primer vuelo)
  
  LÍNEA: 2
  NOMBRE: ${lastName}/${firstName2}
- TIPO: ${type2}
- 
+ TIPO: ${type2}`;
+            
+            if (age2Info) {
+                outputText += `\n FECHA NAC: ${age2Info}`;
+            }
+            
+            outputText += `\n 
  TOTAL PASAJEROS: ${this.passengers.length}
-            `);
+            `;
+
+            this.addOutput('response', outputText);
             return;
         }
 
         this.addOutput('error', 'ERROR: Formato de nominación incorrecto');
         this.addOutput('error', 'Ejemplos válidos:');
-        this.addOutput('error', '  NM1FISCHER/VALERIA');
-        this.addOutput('error', '  NM2PEREZ/JOSE/MARIA');
-        this.addOutput('error', '  NM1PEREZ/JOSE(INF/ANA)');
+        this.addOutput('error', '  NM1FISCHER/VALERIA              - Adulto simple');
+        this.addOutput('error', '  NM2PEREZ/JOSE/MARIA             - Dos adultos');
+        this.addOutput('error', '  NM1PEREZ/JUAN(CHD/12MAR06)      - Adulto con menor (edad)');
+        this.addOutput('error', '  NM1PEREZ/JUAN(INF/ANA)          - Adulto con infante');
+        this.addOutput('error', '  NM1PEREZ/MARIA(CHD/08DEC19)     - Menor acompañado');
+    }
+
+    parseAgeData(dateStr) {
+        /**
+         * Parsea datos de fecha de nacimiento
+         * Formatos reconocidos:
+         * - 12MAR06 (día-mes-año de 2 dígitos)
+         * - 12/03/06
+         * - 12-03-06
+         */
+        if (!dateStr) return null;
+        
+        // Limpiar espacios
+        dateStr = dateStr.trim();
+        
+        // Validar formato esperado
+        const dateRegex = /^(\d{1,2})([A-Z]{3})(\d{2})$/;
+        const match = dateStr.match(dateRegex);
+        
+        if (match) {
+            return dateStr; // Retornar en formato Amadeus
+        }
+        
+        return dateStr; // Retornar como está si no coincide
     }
 
     handleTK(command) {
