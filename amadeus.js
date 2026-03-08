@@ -93,7 +93,7 @@ class AmadeusSimulator {
 ║  Pulse ENTER después de cada comando                     ║
 ║                                                           ║
 ║  Formatos básicos:                                        ║
-║  • AVL: Disponibilidad (ej: AN20MAYBUE)                  ║
+║  • AVL: Disponibilidad (ej: AN20MAYMADBUE)                  ║
 ║  • SS: Venta de segmento                                 ║
 ║  • NM: Nominación (ej: NM1FISCHER/VALERIA)              ║
 ║  • TK: Time limit                                        ║
@@ -168,9 +168,9 @@ CODIFICACION Y DECODIFICACION:
 CREACION DE PNR:
   AN[pax][fecha][origen][destino] - Solicitud de disponibilidad
                     Formato: AN[pax][fecha][origen][destino]
-                    Ejemplo: AN20MAYBUE (1 pasajero, 20 mayo, MAD a BUE)
+                    Ejemplo: AN20MAYMADBUE (1 pasajero, 20 mayo, MAD a BUE)
                     Ejemplo: AN215JUNMADCBA (2 pasajeros, 15 junio, MAD a CBA)
-                    Tambien valido: AVL20MAYBUE (alias de AN)
+                    Tambien valido: AVL20MAYMADBUE (alias de AN)
   
   SS<línea>       - Venta de segmento (después de AVL)
                     Ej: SS1 (selecciona 1er vuelo disponible)
@@ -202,9 +202,8 @@ GENERAL:
         /**
          * Comando AN - Solicitud de Disponibilidad
          * Formatos soportados según manual Amadeus:
-         * - AN[día][mes][destino] - con fecha, origen y destino (ej: AN20MAYBUE = 20 mayo MAD→BUE)
          * - AN[día][mes][año][origen][destino] - formato completo (ej: AN20MAY26MADBUE)
-         * - AN[día][mes][origen][destino]/[filtro] - con filtro (ej: AN20MAYBUE/IB)
+         * - AN[día][mes][origen][destino]/[filtro] - con filtro (ej: AN20MAYMADBUE/IB)
          */
 
         // Expresión regular flexible para múltiples formatos
@@ -243,9 +242,8 @@ GENERAL:
             } else {
                 this.addOutput('error', 'ERROR: Formato incorrecto.');
                 this.addOutput('error', 'Formatos válidos:');
-                this.addOutput('error', '  AN[día][mes][destino]                 (ej: AN20MAYBUE)');
                 this.addOutput('error', '  AN[día][mes][año][origen][destino]    (ej: AN20MAY26MADBUE)');
-                this.addOutput('error', '  AN[día][mes][destino]/[filtro]        (ej: AN20MAYBUE/IB)');
+                this.addOutput('error', '  AN[día][mes][origen][destino]/[filtro]        (ej: AN20MAYMADBUE/IB)');
                 return;
             }
         }

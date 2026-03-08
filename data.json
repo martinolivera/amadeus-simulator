@@ -227,7 +227,7 @@
       "name": "Availability",
       "description": "Solicita disponibilidad de vuelos",
       "format": "AN[PAX][DATE][ORIGIN][DEST]",
-      "examples": ["AN20MAYBUE", "AN115JUNMADCBA"]
+      "examples": ["AN20MAYMADBUE", "AN115JUNMADCBA"]
     },
     "SS": {
       "name": "Sell Segment",

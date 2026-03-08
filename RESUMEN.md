@@ -159,7 +159,7 @@ amadeus-simulator/
 ### Ejemplo 1: PNR Simple
 
 ```
-A> AN20MAYBUE          // Disponibilidad: 1 pax, 20 mayo, MAD→BUE
+A> AN20MAYMADBUE          // Disponibilidad: 1 pax, 20 mayo, MAD→BUE
 A> SS1                 // Vender 1er vuelo
 A> NM1FISCHER/VALERIA  // Nominar pasajero
 A> TK20OCT26           // Time limit
@@ -172,7 +172,7 @@ A> ER                  // Cerrar y desplegar
 ### Ejemplo 2: Múltiples Pasajeros
 
 ```
-A> AN20MAYBUE
+A> AN20MAYMADBUE
 A> SS1
 A> NM2PEREZ/JOSE/MARIA
 A> TK25SEP26

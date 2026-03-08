@@ -6,7 +6,7 @@ Todos los cambios notables en el Simulador Amadeus se documentan en este archivo
 
 ### Corregido
 - Comando AN ahora soporta formato intuitivo `AN[día][mes][destino]`
-- Ejemplo `AN20MAYBUE` que estaba en documentación ahora funciona
+- Ejemplo `AN20MAYMADBUE` que estaba en documentación ahora funciona
 - Origen por defecto es MAD cuando no se especifica (simplifica ejemplos)
 
 ### Mejorado

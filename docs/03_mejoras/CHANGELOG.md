@@ -17,8 +17,7 @@ Todos los cambios notables en el Simulador Amadeus se documentan en este archivo
 - Todos los comandos AN ahora requieren especificar origen y destino
 
 ### Formatos Válidos
-1. Corto: `AN[día][mes][destino]` → Ej: `AN20MAYBUE`
-2. Completo: `AN[día][mes][año][origen][destino]` → Ej: `AN15AUG26MADMIA`
+1. Completo: `AN[día][mes][año][origen][destino]` → Ej: `AN15AUG26MADMIA`
 
 ### Documentación Actualizada
 - `docs/02_comandos/COMANDO_AN.md` - Removida sección "Disponibilidad Corta con Origen por Defecto"

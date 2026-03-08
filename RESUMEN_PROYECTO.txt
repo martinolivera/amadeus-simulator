@@ -58,7 +58,7 @@ Utilidades:
   CLEAR                                   - Limpiar pantalla
 
 Ejemplo completo:
-  AN20MAYBUE
+  AN20MAYMADBUE
   SS1
   NM1FISCHER/VALERIA
   TK20OCT26
@@ -227,7 +227,7 @@ PRÓXIMOS PASOS
 PARA EMPEZAR:
   1. Abre index.html en navegador
   2. Escribe: HELP
-  3. Prueba: AN20MAYBUE
+  3. Prueba: AN20MAYMADBUE
   4. Lee la documentación
 
 PARA ENSEÑAR:

@@ -56,7 +56,7 @@ Documentación de mejoras implementadas y análisis futuro.
 
 | Documento | Descripción | Versión |
 |-----------|-------------|---------|
-| [**FIX_v1_1_2.md**](docs/03_mejoras/FIX_v1_1_2.md) | Fix: AN intuitivo `AN20MAYBUE` | v1.1.2 |
+| [**FIX_v1_1_2.md**](docs/03_mejoras/FIX_v1_1_2.md) | Fix: AN intuitivo `AN20MAYMADBUE` | v1.1.2 |
 | [**RESUMEN_P1.md**](docs/03_mejoras/RESUMEN_P1.md) | Resumen ejecutivo PRIORIDAD 1 | v1.1.1 |
 | [**CHANGELOG_P1.md**](docs/03_mejoras/CHANGELOG_P1.md) | Changelog detallado PRIORIDAD 1 | v1.1.1 |
 | [**MEJORAS_COMANDO_AN.md**](docs/03_mejoras/MEJORAS_COMANDO_AN.md) | Detalles técnicos mejora AN | v1.1.0 |

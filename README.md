@@ -33,7 +33,7 @@ start index.html  # Windows
 
 ### Opción 2: Ver documentación
 1. Lee [**docs/00_inicio/INICIO_RAPIDO.md**](docs/00_inicio/INICIO_RAPIDO.md) (5 minutos)
-2. Prueba tu primer comando: `AN20MAYBUE`
+2. Prueba tu primer comando: `AN20MAYMADBUE`
 3. Sigue con `HELP` en la terminal
 
 ---
@@ -98,7 +98,7 @@ docs/
 ### Crear una Reserva Simple
 
 ```
-AN20MAYBUE
+AN20MAYMADBUE
 → PNR O7K4X8 creado
 
 NM1FISCHER/VALERIA
@@ -115,7 +115,7 @@ ET
 ### Crear una Reserva con Menor
 
 ```
-AN20MAYBUE
+AN20MAYMADBUE
 → PNR generado
 
 NM1PEREZ/JUAN(CHD/12MAR06)

@@ -4,7 +4,7 @@
 
 ### Test 1: ADT + CHD con Edad
 ```
-Comando: AN20MAYBUE
+Comando: AN20MAYMADBUE
 Resultado esperado: PNR generado, disponibilidad mostrada
 
 Comando: NM1PEREZ/JUAN(CHD/12MAR06)
@@ -25,7 +25,7 @@ Validación:
 
 ### Test 2: ADT + INF
 ```
-Comando: AN20MAYBUE
+Comando: AN20MAYMADBUE
 Resultado esperado: PNR generado
 
 Comando: NM1FISCHER/VALERIA(INF/CARLOS)
@@ -65,7 +65,7 @@ Validación:
 
 ### Test 4: Dos ADT (comportamiento existente)
 ```
-Comando: AN20MAYBUE
+Comando: AN20MAYMADBUE
 Resultado esperado: PNR generado
 
 Comando: NM2PEREZ/JOSE/MARIA
@@ -81,7 +81,7 @@ Validación:
 
 ### Test 5: Dos ADT con segundo CHD
 ```
-Comando: AN20MAYBUE
+Comando: AN20MAYMADBUE
 Resultado esperado: PNR generado
 
 Comando: NM2GARCIA/ROSA/LUIS(CHD/15APR12)
@@ -104,7 +104,7 @@ Validación:
 
 ### Test 6: SS Simple - Nueva Presentación
 ```
-Comando: AN20MAYBUE
+Comando: AN20MAYMADBUE
 Resultado esperado: PNR generado, vuelos mostrados
 
 Comando: SS1

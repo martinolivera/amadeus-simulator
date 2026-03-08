@@ -166,7 +166,7 @@ AN<día><mes><origen1><destino1>*<día><mes><origen2><destino2>
 
 ### Ejemplo 1: Disponibilidad Simple
 ```
-> AN20MAYBUE
+> AN20MAYMADBUE
 ```
 Resultado: Despliega vuelos Madrid→Buenos Aires para el 20 de mayo
 
