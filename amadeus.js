@@ -199,26 +199,78 @@ GENERAL:
     }
 
     handleAVL(command) {
-        // Formato: AN[número de pax][fecha][origen][destino]
-        // Ejemplo: AN20MAYBUE, AN115JUNMADCBA
-        const regex = /^AN(\d+)(\d{2}[A-Z]{3})([A-Z]{3})([A-Z]{3})$/;
-        const match = command.match(regex);
+        /**
+         * Comando AN - Solicitud de Disponibilidad
+         * Formatos soportados según manual Amadeus:
+         * - AN[destino] - disponibilidad para hoy
+         * - AN[día][mes][año][origen][destino] - disponibilidad con fecha
+         * - AN[día][mes][año][origen][destino]/[hora] - por horario
+         * - AN[día][mes][año][origen][destino]/[aerolínea] - por aerolínea
+         * - AN[día][mes][año][origen][destino]/X[conexión] - por conexión
+         * - AN[día][mes][año][origen][destino]/[clase] - por clase
+         * - AN[día][mes][año][origen][destino]/[número] - por asientos
+         */
 
-        if (!match) {
-            this.addOutput('error', 'ERROR: Formato incorrecto. Use: AN[pax][fecha][origen][destino]');
-            this.addOutput('error', 'Ejemplo: AN20MAYBUE (1 pasajero, 20 de mayo, Madrid a Buenos Aires)');
-            this.addOutput('error', 'Ejemplo: AN215JUNMADCBA (2 pasajeros, 15 de junio, Madrid a Caracas)');
-            return;
+        // Expresión regular flexible para múltiples formatos
+        const regexWithFilter = /^AN(\d{2})([A-Z]{3})(\d{2})?([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;
+        const regexSimple = /^AN([A-Z]{3})$/;
+        
+        let match = command.match(regexWithFilter);
+        let numPax = 1;
+        let dateStr = '';
+        let origin = '';
+        let destination = '';
+        let filter = null;
+        let filterType = null;
+
+        if (match) {
+            // Formato: AN[día][mes][año][origen][destino]
+            const day = match[1];
+            const month = match[2];
+            const year = match[3] || '26'; // Default a 2026
+            dateStr = `${day}${month}${year}`;
+            origin = match[4];
+            destination = match[5];
+            filter = match[6];
+
+            // Determinar tipo de filtro
+            if (filter) {
+                if (/^\d+$/.test(filter)) {
+                    filterType = 'asientos';
+                } else if (/^X/.test(filter)) {
+                    filterType = 'conexion';
+                } else if (/^[A-Z]{2}$/.test(filter)) {
+                    filterType = 'aerolinea';
+                } else if (/^[FCIJDZYBMH]$/.test(filter)) {
+                    filterType = 'clase';
+                } else if (/^\d{4}$/.test(filter)) {
+                    filterType = 'horario';
+                }
+            }
+        } else {
+            match = command.match(regexSimple);
+            if (match) {
+                // Formato: AN[destino] - disponibilidad para hoy
+                destination = match[1];
+                origin = 'MAD'; // Asume origen Madrid (ciudad hub)
+                dateStr = 'HOY'; // Hoy
+            } else {
+                this.addOutput('error', 'ERROR: Formato incorrecto.');
+                this.addOutput('error', 'Formatos válidos:');
+                this.addOutput('error', '  AN[destino] - Hoy (ej: ANMAD)');
+                this.addOutput('error', '  AN[día][mes][año][origen][destino] (ej: AN15AUGMADMIA)');
+                this.addOutput('error', '  AN15AUGMADMIA/1800 - Por horario');
+                this.addOutput('error', '  AN15AUGMADMIA/IB - Por aerolínea');
+                this.addOutput('error', '  AN15AUGMADMIA/CK - Por clase');
+                return;
+            }
         }
-
-        const numPax = parseInt(match[1]);
-        const dateStr = match[2];
-        const origin = match[3];
-        const destination = match[4];
 
         // Validar aeropuertos
         if (!this.airports[origin] || !this.airports[destination]) {
-            this.addOutput('error', `ERROR: Código de aeropuerto inválido. Origin: ${origin}, Destination: ${destination}`);
+            this.addOutput('error', `ERROR: Código de aeropuerto inválido.`);
+            this.addOutput('error', `Origen: ${origin} (${this.airports[origin] || 'desconocido'})`);
+            this.addOutput('error', `Destino: ${destination} (${this.airports[destination] || 'desconocido'})`);
             return;
         }
 
@@ -227,39 +279,101 @@ GENERAL:
         this.passengers = [];
         this.segments = [];
 
-        // Buscar vuelos disponibles (simulado)
-        const availableFlights = this.flights[dateStr.substring(2)] || [];
+        // Buscar vuelos disponibles
+        const monthCode = dateStr.substring(2, 5); // Extrae MES
+        const availableFlights = this.flights[monthCode] || [];
 
         if (availableFlights.length === 0) {
             this.addOutput('response', `NO HAY DISPONIBILIDAD PARA LA FECHA ${dateStr}`);
             return;
         }
 
+        // Filtrar vuelos según criterios
+        let filteredFlights = availableFlights.filter(flight => 
+            flight.origin === origin && flight.destination === destination
+        );
+
+        // Aplicar filtros adicionales si existen
+        if (filter && filterType) {
+            filteredFlights = filteredFlights.filter(flight => {
+                switch (filterType) {
+                    case 'aerolinea':
+                        return flight.airline === filter;
+                    case 'clase':
+                        return flight.class.includes(filter);
+                    case 'horario':
+                        return flight.time.startsWith(filter.substring(0, 2));
+                    case 'conexion':
+                        // Simular conexiones
+                        return true; // En versión mejorada
+                    case 'asientos':
+                        const minSeats = parseInt(filter.substring(1));
+                        return flight.seats['Y'] >= minSeats;
+                    default:
+                        return true;
+                }
+            });
+        }
+
+        if (filteredFlights.length === 0) {
+            this.addOutput('response', `NO HAY DISPONIBILIDAD SEGÚN LOS FILTROS ESPECIFICADOS.`);
+            return;
+        }
+
+        // Mostrar encabezado
         this.addOutput('response', `
- DISPONIBILIDAD PARA ${numPax} PASAJERO(S) - ${dateStr} ${origin}${destination}
- 
+ DESPLIEGUE DE DISPONIBILIDAD
+ ${this.airports[origin]} (${origin}) → ${this.airports[destination]} (${destination})
+ FECHA: ${dateStr === 'HOY' ? 'HOY' : dateStr}
+ ${filter ? `FILTRO: ${filter} (${filterType})` : ''}
  CÓDIGO PNR: ${this.pnr}
  
- ORIGEN: ${this.airports[origin]} (${origin})
- DESTINO: ${this.airports[destination]} (${destination})
- 
-─────────────────────────────────────────────────────────────
- LN  VUELO  SALIDA  LLEGADA  DURACION  CLA  ASIENTOS  PRECIO
-─────────────────────────────────────────────────────────────
+─────────────────────────────────────────────────────────────────────────
+ LN  AER  VUELO SALIDA LLEGADA DURACION EQUIPO CLASES        ASIENTOS
+─────────────────────────────────────────────────────────────────────────
         `);
 
-        availableFlights.forEach((flight, index) => {
-            if (flight.origin === origin && flight.destination === destination) {
-                const line = index + 1;
-                this.addOutput('response', ` ${line}   ${flight.airline}${flight.flight.padEnd(4)}  ${flight.time}   ${this.addHours(flight.time, flight.duration)}  ${flight.duration}    ${flight.class.join(' ')}   Y:${flight.seats['Y']}  350.00`);
-            }
+        // Mostrar vuelos con estados de disponibilidad
+        filteredFlights.forEach((flight, index) => {
+            const lineNum = index + 1;
+            const classAvailability = this.getClassAvailability(flight);
+            
+            this.addOutput('response', 
+                ` ${lineNum.toString().padEnd(2)} ${flight.airline}  ${flight.flight.padEnd(5)} ` +
+                `${flight.time} ${this.addHours(flight.time, flight.duration)} ${flight.duration.padEnd(7)} ` +
+                `${flight.equipo ? flight.equipo : 'A320'} ${classAvailability.padEnd(13)} Y:${flight.seats['Y']}`
+            );
         });
 
         this.addOutput('response', `
-─────────────────────────────────────────────────────────────
- Para vender segmento escriba: SS[número de línea]
- Ejemplo: SS1 (vende el primer vuelo disponible)
+─────────────────────────────────────────────────────────────────────────
+LEYENDA DE DISPONIBILIDAD:
+  9 = 9+ asientos    8-1 = asientos exactos    L/W = Lista espera
+  R = On Request     C/S = Cerrado/Agotado     X = Cancelado
+ 
+PRÓXIMO PASO: SS[número de línea] para vender segmento
+Ejemplo: SS1 (selecciona el primer vuelo)
         `);
+    }
+
+    /**
+     * Obtiene los estados de disponibilidad de clases según estándar Amadeus
+     */
+    getClassAvailability(flight) {
+        let availability = '';
+        for (let class_ of flight.class) {
+            const seats = flight.seats[class_] || 0;
+            if (seats >= 9) {
+                availability += class_ + '9 ';
+            } else if (seats > 0) {
+                availability += class_ + seats + ' ';
+            } else if (seats === 0) {
+                availability += class_ + 'L '; // Lista de espera
+            } else {
+                availability += class_ + 'X '; // Cancelado
+            }
+        }
+        return availability.trim();
     }
 
     handleSS(command) {

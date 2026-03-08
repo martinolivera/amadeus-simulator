@@ -2,6 +2,27 @@
 
 Todos los cambios notables en el Simulador Amadeus se documentan en este archivo.
 
+## [1.1.0] - 2026-03-08 (Mejoras al Comando AN)
+
+### Mejorado
+- Comando AN completamente rediseñado según manual Amadeus oficial
+- Soporte para 7 formatos diferentes de consulta
+- Sistema de estados de disponibilidad estándar Amadeus (9, 8-1, L, W, R, C, S, X)
+- Filtrado por aerolínea, clase, horario, asientos y conexiones
+- Presentación mejorada con leyenda de disponibilidad
+- Mejor manejo de errores con sugerencias de formato
+
+### Agregado
+- Nueva función `getClassAvailability()` para cálculo de estados
+- Documentación detallada en COMANDO_AN.md
+- Documentación de cambios en MEJORAS_COMANDO_AN.md
+
+### Documentación
+- Crear archivo COMANDO_AN.md con guía completa
+- Crear archivo MEJORAS_COMANDO_AN.md con detalles técnicos
+
+---
+
 ## [1.0.0] - 2026-03-08
 
 ### Agregado
