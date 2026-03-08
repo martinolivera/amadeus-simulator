@@ -1,0 +1,326 @@
+================================================================================
+                         SIMULADOR AMADEUS v1.0.0
+                    PROYECTO COMPLETADO - 8 DE MARZO 2026
+================================================================================
+
+ESTADO: ✓ COMPLETADO Y LISTO PARA USAR
+
+================================================================================
+COMPONENTES PRINCIPALES
+================================================================================
+
+1. INTERFAZ WEB (HTML/CSS/JavaScript)
+   - index.html (interfaz terminal retro)
+   - style.css (estilos verde sobre negro)
+   - amadeus.js (lógica principal - 590 líneas)
+   - data.json (datos de referencia)
+
+2. DOCUMENTACIÓN (11+ archivos)
+   - README.md (descripción general)
+   - GUIA_DOCENTES.md (para instructores)
+   - EJERCICIOS.md (8 ejercicios con soluciones)
+   - TESTING.md (20 casos de prueba)
+   - SETUP.md (configuración)
+   - COMIENZA_AQUI.md (guía de inicio rápido)
+   - RESUMEN_LICENCIA.md (resumen de cambios)
+   - Y más...
+
+3. LICENCIA LIBRE (MIT)
+   - LICENSE (texto oficial en inglés)
+   - LICENSE-ES.md (explicación en español)
+   - Headers de copyright en código
+
+4. CONTROL DE VERSIONES (GIT)
+   - 7 commits documentados
+   - .gitignore configurado
+   - .github/CONTRIBUTING.md (guía de contribución)
+   - .github/ISSUE_TEMPLATE/ (templates)
+   - CHANGELOG.md (historial)
+
+================================================================================
+COMANDOS DISPONIBLES
+================================================================================
+
+Comandos GDS:
+  AN/AVL <pax><fecha><origen><destino>  - Solicitar disponibilidad
+  SS <número>                             - Vender segmento
+  NM1<APELLIDO>/<NOMBRE>                  - Nominación de pasajero
+  TK<día><mes><año>                       - Time limit
+  RF<firma>                               - Firma de reserva
+  ET                                      - Cierre de reserva
+  ER                                      - Cierre y despliegue
+
+Utilidades:
+  DAC<código>                             - Decodificar aeropuerto
+  DNA<código>                             - Decodificar aerolínea
+  IG                                      - Ignorar cambios
+  HELP                                    - Mostrar ayuda
+  CLEAR                                   - Limpiar pantalla
+
+Ejemplo completo:
+  AN20MAYBUE
+  SS1
+  NM1FISCHER/VALERIA
+  TK20OCT26
+  RF FISCHER
+  ET
+
+================================================================================
+CÓMO USAR
+================================================================================
+
+1. ABRIR EN NAVEGADOR
+   - Windows: Abre index.html con doble clic
+   - Mac: Arrastra index.html a navegador
+   - Linux: firefox index.html (u otro navegador)
+
+2. CON SERVIDOR LOCAL (OPCIONAL)
+   
+   Python 3:
+     python -m http.server 8000
+   
+   Python 2:
+     python -m SimpleHTTPServer 8000
+   
+   Node.js:
+     npx http-server
+   
+   Luego abre: http://localhost:8000
+
+3. COMPARTIR PROYECTO
+   
+   GitHub:
+     git remote add origin https://github.com/usuario/amadeus-simulator.git
+     git push -u origin main
+   
+   Comprimir:
+     tar -czf amadeus-simulator.tar.gz amadeus-simulator/
+     zip -r amadeus-simulator.zip amadeus-simulator/
+
+================================================================================
+LICENCIA MIT - DERECHOS Y RESPONSABILIDADES
+================================================================================
+
+✓ PERMITIDO:
+  - Usar en proyectos personales
+  - Usar en clase/universidad
+  - Modificar el código
+  - Distribuir copias
+  - Crear productos comerciales basados en esto
+  - Sublicenciar bajo otros términos
+
+✗ RESTRICCIONES:
+  - Debes incluir copia de la licencia
+  - No puedes responsabilizar a los autores
+  - No puedes reclamar autoría falsa
+
+Ver LICENSE-ES.md para más detalles.
+
+================================================================================
+PARA ESTUDIANTES
+================================================================================
+
+1. Abre index.html en navegador
+2. Escriba HELP para ver los comandos
+3. Practique con los ejemplos
+4. Realice los ejercicios en EJERCICIOS.md
+5. Modifique el código para experimentar
+
+El código es totalmente libre - puedes cambiar colores, agregar
+comandos, expandir la base de datos, etc.
+
+================================================================================
+PARA DOCENTES
+================================================================================
+
+1. Lee GUIA_DOCENTES.md para estrategias de enseñanza
+2. Usa EJERCICIOS.md para asignar tareas
+3. Consulta TESTING.md para evaluar
+4. Propongamos que extiendan la funcionalidad
+5. Diseña ejercicios finales personalizados
+
+El simulador está diseñado para:
+- Enseñar operación de sistemas GDS
+- Demostrar arquitectura de aplicaciones web
+- Práctica de JavaScript vanilla
+- Conceptos de reservas de viajes
+
+================================================================================
+INFORMACIÓN TÉCNICA
+================================================================================
+
+Lenguajes:        HTML5, CSS3, JavaScript ES6
+Servidor:         No requerido (100% frontend)
+Base de datos:    JavaScript en memoria (efímera)
+Navegadores:      Chrome, Firefox, Edge, Safari (versiones modernas)
+Compatibilidad:   Windows, Mac, Linux
+Requisitos:       Ninguno especial
+Tamaño:           ~150 KB (sin .git)
+
+Características:
+- Terminal interactiva estilo retro VT100
+- Validación de comandos con regex
+- Generación de códigos PNR aleatorios
+- Estado persistente durante la sesión
+- Interfaz responsive
+- Conversión automática a mayúsculas
+
+================================================================================
+UBICACIÓN Y ACCESO
+================================================================================
+
+Ruta completa:
+  /media/hipatia/umet/investigacion/salieri/dev/amadeus-simulator/
+
+Archivo principal:
+  index.html
+
+Acceso rápido (Linux/Mac):
+  cd /media/hipatia/umet/investigacion/salieri/dev/amadeus-simulator
+  open index.html    (Mac)
+  xdg-open index.html (Linux)
+
+Acceso rápido (Windows):
+  Navega a la carpeta
+  Doble clic en index.html
+
+================================================================================
+ESTRUCTURA DE ARCHIVOS
+================================================================================
+
+amadeus-simulator/
+├── index.html                 # Interfaz web
+├── amadeus.js                 # Lógica principal (590 líneas)
+├── style.css                  # Estilos (250+ líneas)
+├── data.json                  # Datos de referencia
+│
+├── 📚 Documentación
+│   ├── README.md             # Inicio
+│   ├── COMIENZA_AQUI.md      # Guía rápida
+│   ├── GUIA_DOCENTES.md      # Para instructores
+│   ├── EJERCICIOS.md         # 8 ejercicios
+│   ├── TESTING.md            # 20 casos de prueba
+│   ├── SETUP.md              # Configuración
+│   ├── RESUMEN_LICENCIA.md   # Sobre la licencia
+│   └── ...más archivos
+│
+├── ⚖️ Licencia
+│   ├── LICENSE               # MIT en inglés
+│   └── LICENSE-ES.md         # MIT en español
+│
+├── 🔧 Git Config
+│   ├── .git/                 # Repositorio
+│   ├── .gitignore            # Archivos ignorados
+│   ├── CHANGELOG.md          # Historial de versiones
+│   └── .github/
+│       ├── CONTRIBUTING.md   # Guía de contribución
+│       └── ISSUE_TEMPLATE/   # Templates
+│
+└── 🛠️ Utilidades
+    ├── run.sh                # Script para ejecutar
+    └── verificar.sh          # Script de verificación
+
+================================================================================
+PRÓXIMOS PASOS
+================================================================================
+
+PARA EMPEZAR:
+  1. Abre index.html en navegador
+  2. Escribe: HELP
+  3. Prueba: AN20MAYBUE
+  4. Lee la documentación
+
+PARA ENSEÑAR:
+  1. Lee GUIA_DOCENTES.md
+  2. Prepara la primera lección
+  3. Haz que estudiantes prueben
+  4. Asigna EJERCICIOS.md
+  5. Propón proyecto final
+
+PARA EXPANDIR:
+  1. Lee CONTRIBUTING.md
+  2. Diseña nuevos comandos
+  3. Modifica amadeus.js
+  4. Prueba cambios
+  5. Haz commit a Git
+
+PARA COMPARTIR:
+  1. Sube a GitHub
+  2. Distribuye enlace a estudiantes
+  3. O copia carpeta completa
+  4. O comprime en ZIP/TAR
+
+================================================================================
+INFORMACIÓN DE VERSIÓN
+================================================================================
+
+Versión:           1.0.0
+Fecha de Lanzamiento: 8 de marzo de 2026
+Licencia:          MIT (Completamente libre)
+Desarrollador:     Salieri Development Team
+Estado:            Completo y funcional
+
+Cambios en v1.0.0:
+  - Versión inicial completa
+  - 12+ comandos implementados
+  - Documentación completa
+  - Licencia MIT incorporada
+  - Repositorio Git configurado
+
+================================================================================
+SOPORTE Y AYUDA
+================================================================================
+
+¿Problemas técnicos?
+  - Verifica navegador moderno
+  - Borra caché del navegador
+  - Intenta otro navegador
+  - Revisa TESTING.md para casos de prueba
+
+¿Preguntas sobre la licencia?
+  - Lee LICENSE-ES.md
+  - Mira sección de FAQ
+
+¿Cómo contribuir?
+  - Lee .github/CONTRIBUTING.md
+  - Haz cambios
+  - Haz commit
+  - Envía pull request
+
+¿Ideas para mejorar?
+  - Abre issue en GitHub
+  - O contacta desarrollador
+  - Suggestions bienvenidas
+
+================================================================================
+CHECKLIST FINAL
+================================================================================
+
+[✓] Proyecto funcional
+[✓] Licencia MIT incorporada
+[✓] Documentación completa
+[✓] Repositorio Git inicializado
+[✓] Templates para GitHub
+[✓] Ejercicios para estudiantes
+[✓] Guía para docentes
+[✓] Plan de testing
+[✓] Copyright y atribución
+[✓] Listo para producción
+
+================================================================================
+
+🎉 ¡PROYECTO COMPLETADO Y LISTO PARA USAR!
+
+Tu Simulador Amadeus está completamente funcional bajo licencia MIT
+y listo para:
+  - Enseñanza en aula
+  - Ejercicios académicos
+  - Proyectos finales
+  - Distribución a estudiantes
+  - Compartir en GitHub
+  - Uso comercial (con atribución)
+
+================================================================================
+Última actualización: 8 de marzo de 2026
+Licencia: MIT - Completamente libre
+================================================================================
