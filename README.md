@@ -37,21 +37,40 @@ Simulador educativo de terminal Amadeus para enseñanza de operación de sistema
 
 ### Comandos Principales
 
-#### 1. **AVL - Solicitar Disponibilidad**
+#### 1. **AN - Solicitar Disponibilidad**
+
+Comando completo según estándar Amadeus GDS.
+
+**Formatos disponibles:**
 
 ```
-AN<pax><fecha><origen><destino>
+AN[destino]                          - Disponibilidad para hoy
+AN[día][mes][año][origen][destino]  - Con fecha específica
+AN[día][mes][año][origen][destino]/[aerolínea]  - Filtro por aerolínea
+AN[día][mes][año][origen][destino]/[clase]      - Filtro por clase
+AN[día][mes][año][origen][destino]/[hora]       - Filtro por horario
 ```
 
-**Ejemplo:**
+**Ejemplos:**
 ```
-AN20MAYBUE
+ANMAD                   # Disponibilidad a Madrid hoy
+AN15AUGMADMIA          # 15 de agosto, Madrid→Miami
+AN15AUGMADMIA/IB       # Solo vuelos Iberia
+AN15AUGMADMIA/CK       # Solo clase Business
+AN15AUGMADMIA/1800     # Salidas a las 18:00
 ```
-- `1` = 1 pasajero
-- `20MAY` = 20 de mayo
-- `BUE` = Buenos Aires (destino)
 
-**Salida:** Lista de vuelos disponibles con líneas numeradas
+**Indicadores de disponibilidad (estándar Amadeus):**
+```
+9     = 9+ asientos disponibles
+8-1   = Número exacto de asientos
+L/W   = Lista de espera
+R     = On Request
+C/S   = Cerrado/Agotado
+X     = Cancelado
+```
+
+**Ver:** [COMANDO_AN.md](COMANDO_AN.md) para guía completa
 
 ---
 
