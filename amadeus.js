@@ -17,7 +17,7 @@
  * - Decodificación de códigos (DAC, DNA)
  * 
  * Emulador educativo de terminal de GDS
- * v1.1.1 - Mejoras PRIORIDAD 1
+ * v1.1.2 - Fix: soporte AN[día][mes][destino] intuitivo
  */
 
 class AmadeusSimulator {
@@ -202,20 +202,18 @@ GENERAL:
         /**
          * Comando AN - Solicitud de Disponibilidad
          * Formatos soportados según manual Amadeus:
-         * - AN[destino] - disponibilidad para hoy
-         * - AN[día][mes][año][origen][destino] - disponibilidad con fecha
-         * - AN[día][mes][año][origen][destino]/[hora] - por horario
-         * - AN[día][mes][año][origen][destino]/[aerolínea] - por aerolínea
-         * - AN[día][mes][año][origen][destino]/X[conexión] - por conexión
-         * - AN[día][mes][año][origen][destino]/[clase] - por clase
-         * - AN[día][mes][año][origen][destino]/[número] - por asientos
+         * - AN[destino] - disponibilidad para hoy (ej: ANMAD)
+         * - AN[día][mes][destino] - con fecha, origen=MAD por defecto (ej: AN20MAYBUE)
+         * - AN[día][mes][año][origen][destino] - completo (ej: AN20MAY26MADBUE)
+         * - AN[día][mes][año][origen][destino]/[filtro] - con filtro (ej: AN20MAY26MADBUE/IB)
          */
 
         // Expresión regular flexible para múltiples formatos
-        const regexWithFilter = /^AN(\d{2})([A-Z]{3})(\d{2})?([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;
+        const regexComplete = /^AN(\d{2})([A-Z]{3})(\d{2})?([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;
+        const regexShort = /^AN(\d{2})([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;  // AN[día][mes][destino] con MAD por defecto
         const regexSimple = /^AN([A-Z]{3})$/;
         
-        let match = command.match(regexWithFilter);
+        let match = null;
         let numPax = 1;
         let dateStr = '';
         let origin = '';
@@ -223,8 +221,10 @@ GENERAL:
         let filter = null;
         let filterType = null;
 
+        // Intentar formatos en orden: completo, corto, simple
+        match = command.match(regexComplete);
         if (match) {
-            // Formato: AN[día][mes][año][origen][destino]
+            // Formato: AN[día][mes][año][origen][destino] - COMPLETO
             const day = match[1];
             const month = match[2];
             const year = match[3] || '26'; // Default a 2026
@@ -232,37 +232,47 @@ GENERAL:
             origin = match[4];
             destination = match[5];
             filter = match[6];
-
-            // Determinar tipo de filtro
-            if (filter) {
-                if (/^\d+$/.test(filter)) {
-                    filterType = 'asientos';
-                } else if (/^X/.test(filter)) {
-                    filterType = 'conexion';
-                } else if (/^[A-Z]{2}$/.test(filter)) {
-                    filterType = 'aerolinea';
-                } else if (/^[FCIJDZYBMH]$/.test(filter)) {
-                    filterType = 'clase';
-                } else if (/^\d{4}$/.test(filter)) {
-                    filterType = 'horario';
+        } else {
+            match = command.match(regexShort);
+            if (match) {
+                // Formato: AN[día][mes][destino] - CORTO (origen=MAD por defecto)
+                const day = match[1];
+                const month = match[2];
+                dateStr = `${day}${month}26`; // Asume 2026
+                origin = 'MAD'; // Asume origen Madrid
+                destination = match[3];
+                filter = match[4];
+            } else {
+                match = command.match(regexSimple);
+                if (match) {
+                    // Formato: AN[destino] - disponibilidad para hoy
+                    destination = match[1];
+                    origin = 'MAD'; // Asume origen Madrid (ciudad hub)
+                    dateStr = 'HOY'; // Hoy
+                } else {
+                    this.addOutput('error', 'ERROR: Formato incorrecto.');
+                    this.addOutput('error', 'Formatos válidos:');
+                    this.addOutput('error', '  ANMAD              - Disponibilidad a MAD hoy');
+                    this.addOutput('error', '  AN20MAYBUE         - 20 mayo MAD→BUE');
+                    this.addOutput('error', '  AN20MAY26MADBUE    - 20 mayo 2026 MAD→BUE (completo)');
+                    this.addOutput('error', '  AN20MAYBUE/IB      - Con filtro (aerolínea, clase, hora)');
+                    return;
                 }
             }
-        } else {
-            match = command.match(regexSimple);
-            if (match) {
-                // Formato: AN[destino] - disponibilidad para hoy
-                destination = match[1];
-                origin = 'MAD'; // Asume origen Madrid (ciudad hub)
-                dateStr = 'HOY'; // Hoy
-            } else {
-                this.addOutput('error', 'ERROR: Formato incorrecto.');
-                this.addOutput('error', 'Formatos válidos:');
-                this.addOutput('error', '  AN[destino] - Hoy (ej: ANMAD)');
-                this.addOutput('error', '  AN[día][mes][año][origen][destino] (ej: AN15AUGMADMIA)');
-                this.addOutput('error', '  AN15AUGMADMIA/1800 - Por horario');
-                this.addOutput('error', '  AN15AUGMADMIA/IB - Por aerolínea');
-                this.addOutput('error', '  AN15AUGMADMIA/CK - Por clase');
-                return;
+        }
+
+        // Determinar tipo de filtro
+        if (filter) {
+            if (/^\d+$/.test(filter)) {
+                filterType = 'asientos';
+            } else if (/^X/.test(filter)) {
+                filterType = 'conexion';
+            } else if (/^[A-Z]{2}$/.test(filter)) {
+                filterType = 'aerolinea';
+            } else if (/^[FCIJDZYBMH]$/.test(filter)) {
+                filterType = 'clase';
+            } else if (/^\d{4}$/.test(filter)) {
+                filterType = 'horario';
             }
         }
 

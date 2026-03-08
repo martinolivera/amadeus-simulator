@@ -2,6 +2,46 @@
 
 Todos los cambios notables en el Simulador Amadeus se documentan en este archivo.
 
+## [1.1.2] - 2026-03-08 (Fix: Comando AN Intuitivo)
+
+### Corregido
+- Comando AN ahora soporta formato intuitivo `AN[día][mes][destino]`
+- Ejemplo `AN20MAYBUE` que estaba en documentación ahora funciona
+- Origen por defecto es MAD cuando no se especifica (simplifica ejemplos)
+
+### Mejorado
+- Mensajes de error ahora muestran los 4 formatos principales
+- Mejor feedback al usuario con ejemplos claros
+- Regexes reorganizadas para máxima flexibilidad
+
+### Archivos Modificados
+- amadeus.js: Actualizar handleAVL() con 3 regexes en lugar de 2
+
+### Ver
+- FIX_v1_1_2.md para detalles técnicos completos
+
+---
+
+## [1.1.1] - 2026-03-08 (PRIORIDAD 1 Completada)
+
+### Mejorado
+- Comando NM ahora soporta CHD (child) con fecha de nacimiento
+- Comando NM ahora soporta INF (infant) con nombre
+- Comando SS con presentación visual mejorada (box HK)
+- Función parseAgeData() para validar fechas
+
+### Agregado
+- Soporte para formatos: NM1PEREZ/JUAN(CHD/12MAR06)
+- Soporte para dos adultos + menor: NM2GARCIA/ROSA/LUIS(CHD/15APR)
+- Almacenamiento de información de edad en objeto pasajero
+
+### Documentación
+- CHANGELOG_P1.md - Detalles de cambios
+- TEST_P1.md - Suite de pruebas
+- RESUMEN_P1.md - Resumen ejecutivo
+
+---
+
 ## [1.1.0] - 2026-03-08 (Mejoras al Comando AN)
 
 ### Mejorado
