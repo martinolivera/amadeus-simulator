@@ -83,24 +83,24 @@ class AmadeusSimulator {
 
     showWelcome() {
         this.addOutput('system-message', `
-╔═══════════════════════════════════════════════════════════╗
-║          AMADEUS - GLOBAL DISTRIBUTION SYSTEM             ║
-║      SISTEMA DE RESERVAS TURÍSTICAS - VERSIÓN 1.0        ║
-║                                                           ║
-║  Bienvenido al simulador educativo de terminal Amadeus   ║
-║                                                           ║
-║  Escriba HELP para ver los comandos disponibles           ║
-║  Pulse ENTER después de cada comando                     ║
-║                                                           ║
-║  Formatos básicos:                                        ║
-║  • AVL: Disponibilidad (ej: AN20MAYMADBUE)                  ║
-║  • SS: Venta de segmento                                 ║
-║  • NM: Nominación (ej: NM1FISCHER/VALERIA)              ║
-║  • TK: Time limit                                        ║
-║  • RF: Firmar reserva                                    ║
-║  • ET/ER: Cerrar reserva                                 ║
-║                                                           ║
-╚═══════════════════════════════════════════════════════════╝
++-------------------------------------------------------------+
+| AMADEUS - GLOBAL DISTRIBUTION SYSTEM                        |
+| SISTEMA DE RESERVAS TURISTICAS - VERSION 1.0                |
+|                                                             |
+| Bienvenido al simulador educativo de terminal Amadeus       |
+|                                                             |
+| Escriba HELP para ver los comandos disponibles              |
+| Pulse ENTER despues de cada comando                         |
+|                                                             |
+| Formatos basicos:                                           |
+| * AVL: Disponibilidad (ej: AN20MAYMADBUE)                   |
+| * SS: Venta de segmento                                     |
+| * NM: Nominacion (ej: NM1FISCHER/VALERIA)                   |
+| * TK: Time limit                                            |
+| * RF: Firmar reserva                                        |
+| * ET/ER: Cerrar reserva                                     |
+|                                                             |
++-------------------------------------------------------------+
         `);
     }
 
@@ -671,11 +671,11 @@ Ejemplo: SS1 (selecciona el primer vuelo)
 
     displayPNR() {
         this.addOutput('response', `
-╔═══════════════════════════════════════════════════════════╗
-║                   CONFIRMACIÓN DE PNR                     ║
-╚═══════════════════════════════════════════════════════════╝
++-------------------------------------------------------------+
+| CONFIRMACION DE PNR                                         |
++-------------------------------------------------------------+
 
-CÓDIGO: ${this.pnr}
+CODIGO: ${this.pnr}
 FECHA/HORA: ${new Date().toLocaleDateString('es-AR')} ${new Date().toLocaleTimeString('es-AR')}
 
 PASAJEROS:
@@ -688,9 +688,9 @@ ${ this.timeLimit ? `TIME LIMIT: ${this.timeLimit}` : 'TIME LIMIT: No definido'}
 
 ESTADO: CERRADA
 
-╔═══════════════════════════════════════════════════════════╗
-║         Muchas gracias por utilizar AMADEUS              ║
-╚═══════════════════════════════════════════════════════════╝
++-------------------------------------------------------------+
+| Muchas gracias por utilizar AMADEUS                        |
++-------------------------------------------------------------+
         `);
     }
 
