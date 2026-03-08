@@ -1,0 +1,297 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Base de datos de referencia para Simulador Amadeus",
+    "lastUpdate": "2026-03-08",
+    "note": "Este archivo es para referencia. Los datos en tiempo de ejecución se cargan en memoria."
+  },
+  
+  "airports": {
+    "MAD": {
+      "city": "Madrid",
+      "country": "ES",
+      "countryName": "Spain",
+      "iata": "MAD",
+      "icao": "LEMD",
+      "fullName": "MADRID BARAJAS"
+    },
+    "BUE": {
+      "city": "Buenos Aires",
+      "country": "AR",
+      "countryName": "Argentina",
+      "iata": "BUE",
+      "icao": "SAEZ",
+      "fullName": "BUENOS AIRES PISTARINI"
+    },
+    "BCN": {
+      "city": "Barcelona",
+      "country": "ES",
+      "countryName": "Spain",
+      "iata": "BCN",
+      "icao": "LEBL",
+      "fullName": "BARCELONA EL PRAT"
+    },
+    "AQP": {
+      "city": "Arequipa",
+      "country": "PE",
+      "countryName": "Peru",
+      "iata": "AQP",
+      "icao": "SAQU",
+      "fullName": "AREQUIPA RODRIGUEZ BALLON"
+    },
+    "JFK": {
+      "city": "New York",
+      "country": "US",
+      "countryName": "United States",
+      "iata": "JFK",
+      "icao": "KJFK",
+      "fullName": "NEW YORK JFK"
+    },
+    "CDG": {
+      "city": "Paris",
+      "country": "FR",
+      "countryName": "France",
+      "iata": "CDG",
+      "icao": "LFPG",
+      "fullName": "PARIS CHARLES DE GAULLE"
+    },
+    "LHR": {
+      "city": "London",
+      "country": "GB",
+      "countryName": "United Kingdom",
+      "iata": "LHR",
+      "icao": "EGLL",
+      "fullName": "LONDON HEATHROW"
+    }
+  },
+
+  "airlines": {
+    "IB": {
+      "code": "IB",
+      "iataNumber": "075",
+      "name": "IBERIA",
+      "fullName": "IBERIA LINEAS AEREAS DE ESPAÑA",
+      "country": "ES"
+    },
+    "AR": {
+      "code": "AR",
+      "iataNumber": "057",
+      "name": "AEROLINEAS ARGENTINAS",
+      "fullName": "AEROLINEAS ARGENTINAS",
+      "country": "AR"
+    },
+    "BA": {
+      "code": "BA",
+      "iataNumber": "112",
+      "name": "BRITISH AIRWAYS",
+      "fullName": "BRITISH AIRWAYS PLC",
+      "country": "GB"
+    },
+    "AA": {
+      "code": "AA",
+      "iataNumber": "001",
+      "name": "AMERICAN AIRLINES",
+      "fullName": "AMERICAN AIRLINES INC",
+      "country": "US"
+    },
+    "LH": {
+      "code": "LH",
+      "iataNumber": "220",
+      "name": "LUFTHANSA",
+      "fullName": "DEUTSCHE LUFTHANSA AG",
+      "country": "DE"
+    }
+  },
+
+  "sampleFlights": [
+    {
+      "id": "MAY001",
+      "origin": "MAD",
+      "destination": "BUE",
+      "date": "20MAY26",
+      "airline": "IB",
+      "flightNumber": "650",
+      "departure": "08:00",
+      "arrival": "19:00",
+      "duration": "11:00",
+      "aircraft": "A330",
+      "cabin": {
+        "J": {"seats": 5, "available": 5},
+        "C": {"seats": 8, "available": 8},
+        "Y": {"seats": 150, "available": 145}
+      },
+      "basePrice": {"J": 3500, "C": 2500, "Y": 800}
+    },
+    {
+      "id": "MAY002",
+      "origin": "MAD",
+      "destination": "BUE",
+      "date": "20MAY26",
+      "airline": "IB",
+      "flightNumber": "651",
+      "departure": "14:00",
+      "arrival": "01:00+1",
+      "duration": "11:00",
+      "aircraft": "A330",
+      "cabin": {
+        "J": {"seats": 5, "available": 5},
+        "C": {"seats": 8, "available": 8},
+        "Y": {"seats": 150, "available": 150}
+      },
+      "basePrice": {"J": 3500, "C": 2500, "Y": 800}
+    },
+    {
+      "id": "MAY003",
+      "origin": "MAD",
+      "destination": "BUE",
+      "date": "20MAY26",
+      "airline": "AR",
+      "flightNumber": "9000",
+      "departure": "09:30",
+      "arrival": "21:00",
+      "duration": "11:30",
+      "aircraft": "B787",
+      "cabin": {
+        "J": {"seats": 3, "available": 3},
+        "C": {"seats": 10, "available": 10},
+        "Y": {"seats": 200, "available": 200}
+      },
+      "basePrice": {"J": 3200, "C": 2200, "Y": 700}
+    },
+    {
+      "id": "JUN001",
+      "origin": "MAD",
+      "destination": "BUE",
+      "date": "15JUN26",
+      "airline": "IB",
+      "flightNumber": "652",
+      "departure": "08:00",
+      "arrival": "19:00",
+      "duration": "11:00",
+      "aircraft": "A330",
+      "cabin": {
+        "J": {"seats": 5, "available": 5},
+        "C": {"seats": 8, "available": 8},
+        "Y": {"seats": 150, "available": 150}
+      },
+      "basePrice": {"J": 3500, "C": 2500, "Y": 800}
+    }
+  ],
+
+  "passengerTypes": {
+    "ADT": {
+      "code": "ADT",
+      "name": "Adult",
+      "description": "Pasajero adulto",
+      "minAge": 12,
+      "requiresDocument": true
+    },
+    "CHD": {
+      "code": "CHD",
+      "name": "Child",
+      "description": "Menor (2-11 años)",
+      "minAge": 2,
+      "maxAge": 11,
+      "requiresDocument": true,
+      "discountPercent": 25
+    },
+    "INF": {
+      "code": "INF",
+      "name": "Infant",
+      "description": "Infante (menor de 2 años)",
+      "maxAge": 2,
+      "requiresDocument": true,
+      "requiresAdultCompanion": true,
+      "discountPercent": 90
+    },
+    "SRC": {
+      "code": "SRC",
+      "name": "Senior",
+      "description": "Pasajero de tercera edad (65+)",
+      "minAge": 65,
+      "requiresDocument": true,
+      "discountPercent": 10
+    }
+  },
+
+  "seatStatus": {
+    "HK": {"description": "HOLD CONFIRMATION", "meaning": "Asiento confirmado/reservado"},
+    "LS": {"description": "LIFT OFF SEE RECORD", "meaning": "Revisar detalle"},
+    "XX": {"description": "NOT AVAILABLE", "meaning": "No disponible"},
+    "UC": {"description": "UNABLE TO CONFIRM", "meaning": "No se puede confirmar"},
+    "PA": {"description": "PASSENGER NAME CHANGE", "meaning": "Cambio de nombre pasajero"}
+  },
+
+  "commands": {
+    "AVL": {
+      "name": "Availability",
+      "description": "Solicita disponibilidad de vuelos",
+      "format": "AN[PAX][DATE][ORIGIN][DEST]",
+      "examples": ["AN20MAYBUE", "AN115JUNMADCBA"]
+    },
+    "SS": {
+      "name": "Sell Segment",
+      "description": "Venta de segmento/vuelo",
+      "format": "SS[LINE]",
+      "examples": ["SS1", "SS2"]
+    },
+    "NM": {
+      "name": "Nomination",
+      "description": "Nominación de pasajeros",
+      "format": "NM[NUM]LASTNAME/FIRSTNAME[...]",
+      "examples": ["NM1FISCHER/VALERIA", "NM2PEREZ/JOSE/MARIA"]
+    },
+    "TK": {
+      "name": "Time Limit",
+      "description": "Establece fecha de vencimiento",
+      "format": "TK[DAY][MON][YR][@HH:MM]",
+      "examples": ["TK20OCT26", "TK20OCT26@20:00"]
+    },
+    "RF": {
+      "name": "Remark / Sign",
+      "description": "Firma la reserva",
+      "format": "RF [SIGNATURE]",
+      "examples": ["RF FISCHER", "RF AGENCIA VIAJES"]
+    },
+    "ET": {
+      "name": "End Transact - No Display",
+      "description": "Cierra reserva sin mostrar detalles",
+      "format": "ET",
+      "examples": ["ET"]
+    },
+    "ER": {
+      "name": "End Transact - Redisplay",
+      "description": "Cierra reserva y muestra resumen",
+      "format": "ER",
+      "examples": ["ER"]
+    },
+    "IG": {
+      "name": "Ignore",
+      "description": "Ignora cambios no confirmados",
+      "format": "IG",
+      "examples": ["IG"]
+    },
+    "DAC": {
+      "name": "Decode Airport/City",
+      "description": "Decodifica código de ciudad/aeropuerto",
+      "format": "DAC[CODE]",
+      "examples": ["DACCBA", "DACMAD"]
+    },
+    "DNA": {
+      "name": "Decode Airline",
+      "description": "Decodifica código de aerolínea",
+      "format": "DNA[CODE]",
+      "examples": ["DNAIB", "DNAAR"]
+    }
+  },
+
+  "educationalNotes": {
+    "es": {
+      "tipOne": "Los códigos IATA de ciudades tienen 3 caracteres alfabéticos",
+      "tipTwo": "Los códigos de aerolíneas tienen 2 caracteres (ej: IB, AR, BA)",
+      "tipThree": "El Time Limit es obligatorio en las reservas reales",
+      "tipFour": "La firma (RF) documenta quién hizo la reserva",
+      "tipFive": "ET y ER hacen lo mismo, pero ER muestra el resumen final"
+    }
+  }
+}

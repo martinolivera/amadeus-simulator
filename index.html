@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Amadeus - Terminal de Reservas Turísticas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AMADEUS - SISTEMA DE RESERVAS TURÍSTICAS</h1>
+            <p class="subtitle">Simulador Educativo v1.0</p>
+        </header>
+
+        <main class="terminal-wrapper">
+            <div class="terminal" id="terminal">
+                <div class="output" id="output">
+                    <div class="system-message">
+                        ╔════════════════════════════════════════════════════════╗
+                        ║   AMADEUS GDS - SISTEMA DE DISTRIBUCIÓN GLOBAL        ║
+                        ║         Sistema de Reservas Turísticas                ║
+                        ║                                                        ║
+                        ║  Escriba HELP para ver los comandos disponibles       ║
+                        ║  Pulse ENTER después de cada comando                 ║
+                        ╚════════════════════════════════════════════════════════╝
+                    </div>
+                </div>
+                <div class="input-line">
+                    <span class="prompt">A></span>
+                    <input 
+                        type="text" 
+                        id="commandInput" 
+                        class="command-input" 
+                        placeholder="Ingrese comando..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <aside class="help-panel">
+                <h2>Comandos disponibles:</h2>
+                <ul>
+                    <li><strong>AVL</strong> - Solicitar disponibilidad</li>
+                    <li><strong>SS</strong> - Venta de segmento</li>
+                    <li><strong>NM</strong> - Nominación de pasajero</li>
+                    <li><strong>TK</strong> - Time limit (fecha límite)</li>
+                    <li><strong>RF</strong> - Firmar reserva</li>
+                    <li><strong>ET</strong> - Cerrar reserva</li>
+                    <li><strong>ER</strong> - Cerrar y desplegar</li>
+                    <li><strong>IG</strong> - Ignorar cambios</li>
+                    <li><strong>HELP</strong> - Ver ayuda</li>
+                    <li><strong>CLEAR</strong> - Limpiar pantalla</li>
+                </ul>
+                
+                <h3>Estado actual:</h3>
+                <div class="pnr-status" id="pnrStatus">
+                    <p>PNR: No iniciado</p>
+                    <p>Pasajeros: 0</p>
+                    <p>Segmentos: 0</p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="amadeus.js"></script>
+</body>
+</html>
