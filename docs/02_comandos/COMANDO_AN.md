@@ -10,48 +10,36 @@ La solicitud de proyección de cupos (**AN**) nos muestra la operación de todas
 
 ## Formatos Básicos
 
-### 1. Disponibilidad Simple (Mismo Día)
-```
-AN<ciudad_destino>
-```
-**Ejemplo:** `ANMAD`  
-**Descripción:** Despliega disponibilidad a Madrid para hoy
-
----
-
-### 2. Disponibilidad con Fecha Específica
+### 1. Disponibilidad Completa (Con Todos los Parámetros)
 ```
 AN<día><mes><año><origen><destino>
 ```
-**Ejemplo:** `AN15AUGMADMIA`  
+**Ejemplo:** `AN15AUGMADMIA` o `AN15AUG26MADMIA`  
 **Descripción:** Despliega disponibilidad para el 15 de agosto, Madrid a Miami
 
 **Formato de fecha:**
 - Día: 2 dígitos (01-31)
 - Mes: 3 letras (JAN, FEB, MAR... DEC)
-- Año: 2 dígitos (26, 27, etc.)
+- Año: 2 dígitos (26, 27, etc.) - Opcional, por defecto 26
 
 ---
 
-### 3. Disponibilidad por Horario de Salida
+### 2. Disponibilidad con Filtro
 ```
-AN<día><mes><año><origen><destino>/<hora>
+AN<día><mes><destino>/<filtro>
 ```
-**Ejemplo:** `AN15AUGMADMIA/1800`  
+**Ejemplo:** `AN15AUGMIA/1800`  
 **Descripción:** Despliega disponibilidad para salidas a las 18:00
 
----
-
-### 4. Disponibilidad Filtrando por Aerolínea
-```
-AN<día><mes><año><origen><destino>/<código_aerolínea>
-```
-**Ejemplo:** `AN15AUGMADMIA/IB`  
-**Descripción:** Despliega disponibilidad solo para Iberia
+**Filtros disponibles:**
+- **Hora:** 4 dígitos (ej: 1800)
+- **Aerolínea:** 2 letras (ej: IB, AR, BA)
+- **Clase:** 1 letra (F, C, J, D, Z, Y, B, M, H)
+- **Asientos:** Número (ej: 5, 10)
 
 ---
 
-### 5. Disponibilidad Filtrando por Conexión
+### 3. Disponibilidad Filtrando por Conexión
 ```
 AN<día><mes><año><origen><destino>/X<punto_conexión>
 ```
@@ -60,7 +48,7 @@ AN<día><mes><año><origen><destino>/X<punto_conexión>
 
 ---
 
-### 6. Disponibilidad Filtrando por Clase de Servicio
+### 4. Disponibilidad Filtrando por Clase de Servicio
 ```
 AN<día><mes><año><origen><destino>/<clase>
 ```
@@ -75,7 +63,7 @@ AN<día><mes><año><origen><destino>/<clase>
 
 ---
 
-### 7. Disponibilidad Filtrando por Número de Plazas
+### 5. Disponibilidad Filtrando por Número de Plazas
 ```
 AN<día><mes><año><origen><destino>/<número_plazas>
 ```

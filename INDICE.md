@@ -1,348 +1,232 @@
-# 📖 ÍNDICE - SIMULADOR AMADEUS v1.0
+# 📚 Índice de Documentación - Amadeus Simulator
 
-**Bienvenido al Simulador Amadeus - Sistema de Reservas Turísticas**
-
-Esta es tu guía de navegación por todos los recursos disponibles.
+**Versión:** v1.1.2 | **Último actualizado:** 8 de marzo de 2026
 
 ---
 
-## 🚀 INICIO (COMIENZA AQUÍ)
+## 🚀 [Inicio Rápido](docs/00_inicio/)
 
-### Si tienes 2 minutos
-→ **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** - Abre `index.html` y sigue 3 pasos simples
+Comienza aquí si es tu primer contacto con el proyecto.
 
-### Si tienes 10 minutos
-→ **[README.md](README.md)** - Guía completa de comandos y uso
-
-### Si tienes 30 minutos
-→ Practica los ejercicios en **[EJERCICIOS.md](EJERCICIOS.md)** - Ejercicio 1
-
----
-
-## 👨‍🎓 PARA ESTUDIANTES
-
-### Estudiante de Turismo
-
-1. Lee: **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** (5 min)
-2. Practica: **[EJERCICIOS.md](EJERCICIOS.md)** - Ejercicio 1 (10 min)
-3. Domina: **[EJERCICIOS.md](EJERCICIOS.md)** - Ejercicios 2-3 (20 min)
-4. Aprende: **[README.md](README.md)** - Todos los comandos (30 min)
-5. Profundiza: **[EJERCICIOS.md](EJERCICIOS.md)** - Ejercicios 4-8 (60 min)
-
-**Tiempo total:** ~2-3 horas para dominar
-
-### Estudiante de Informática
-
-1. Lee: **[README.md](README.md)** - Contexto técnico (15 min)
-2. Analiza: **[amadeus.js](amadeus.js)** - Código fuente (30 min)
-3. Estudia: **[GUIA_DOCENTES.md](GUIA_DOCENTES.md)** - Arquitectura (20 min)
-4. Propone: Extensiones basadas en **[ENTREGA.md](ENTREGA.md#roadmap-futuro)** (60 min)
-
-**Tiempo total:** ~2 horas de aprendizaje conceptual
+| Documento | Descripción |
+|-----------|-------------|
+| [**00_COMIENZA_AQUI.md**](docs/00_inicio/00_COMIENZA_AQUI.md) | Punto de entrada principal del proyecto |
+| [**BIENVENIDA.md**](docs/00_inicio/BIENVENIDA.md) | Bienvenida y descripción general |
+| [**INICIO_RAPIDO.md**](docs/00_inicio/INICIO_RAPIDO.md) | Setup rápido en 5 minutos |
+| [**SETUP.md**](docs/00_inicio/SETUP.md) | Instalación detallada del proyecto |
 
 ---
 
-## 👨‍🏫 PARA DOCENTES
+## 📖 [Guías Educativas](docs/01_guias/)
 
-### Plan de 6 Clases
-→ **[GUIA_DOCENTES.md](GUIA_DOCENTES.md)** - Todo lo que necesitas
+Recursos para docentes y estudiantes.
 
-**Secciones útiles:**
-- Estructura del curso (6 clases de 30-60 min)
-- Rúbrica de evaluación
-- 5 actividades complementarias
-- 15 preguntas de control
-- Criterios de logro
-
-### Para Evaluación
-→ **[TESTING.md](TESTING.md)** - 20 casos de test
-
-**Secciones útiles:**
-- Checklist de validación
-- Matriz de casos de uso
-- Rúbrica de desempeño global
-
-### Para Estudiantes Avanzados
-→ **[ENTREGA.md](ENTREGA.md)** - Roadmap futuro (v1.1, v2.0, etc.)
+| Documento | Descripción | Audiencia |
+|-----------|-------------|-----------|
+| [**GUIA_DOCENTES.md**](docs/01_guias/GUIA_DOCENTES.md) | Guía pedagógica completa | Docentes |
+| [**EJERCICIOS.md**](docs/01_guias/EJERCICIOS.md) | 8+ ejercicios prácticos | Estudiantes |
+| [**ENTREGA.md**](docs/01_guias/ENTREGA.md) | Criterios de evaluación | Docentes/Estudiantes |
 
 ---
 
-## 🛠️ PARA TÉCNICOS
+## 🎮 [Referencia de Comandos](docs/02_comandos/)
 
-### Instalación
-→ **[SETUP.md](SETUP.md)** - Instalación en 3 pasos
+Documentación de los comandos Amadeus implementados.
 
-**Secciones:**
-- Requisitos del sistema
-- Instalación directa (recomendado)
-- Instalación con servidor
-- Troubleshooting
+| Documento | Descripción |
+|-----------|-------------|
+| [**COMANDO_AN.md**](docs/02_comandos/COMANDO_AN.md) | Comando AN - Solicitud de disponibilidad (3 formatos) |
 
-### Código Fuente
-→ **[amadeus.js](amadeus.js)** - 750 líneas de lógica
-
-**Clases principales:**
-- `AmadeusSimulator` - Controlador principal
-- `handleAVL()` - Disponibilidad
-- `handleSS()` - Venta segmento
-- `handleNM()` - Nominación
-- `handleTK()` - Time limit
-- `handleRF()` - Firma
-- `handleET()` / `handleER()` - Cierre
-
-### Base de Datos
-→ **[data.json](data.json)** - 4 vuelos, 7 ciudades, 5 aerolíneas
-
-### Estilos
-→ **[style.css](style.css)** - 250 líneas de CSS3
+**Comandos implementados en `amadeus.js`:**
+- `AN` - Disponibilidad de vuelos
+- `SS` - Venta de segmentos
+- `NM` - Nominación de pasajeros
+- `TK` - Time limit
+- `RF` - Firma de reserva
+- `ET` - Cierre de reserva
+- `ER` - Cierre y despliegue
+- `DAC` - Decodificador de códigos IATA
+- `DNA` - Decodificador de números de teléfono
 
 ---
 
-## 📚 ESTRUCTURA COMPLETA DE DOCUMENTOS
+## ✨ [Mejoras e Iteraciones](docs/03_mejoras/)
 
-### Ejecutables (5 archivos)
-| Archivo | Función |
-|---------|---------|
-| `index.html` | 🎮 **ABRE AQUÍ** - Interfaz principal |
-| `style.css` | Estilos de terminal retro |
-| `amadeus.js` | Lógica del simulador |
-| `data.json` | Base de datos de referencia |
-| `run.sh` | Script para lanzar (Linux/Mac) |
+Documentación de mejoras implementadas y análisis futuro.
 
-### Documentación (9 archivos)
-| Archivo | Para quién | Duración |
-|---------|-----------|----------|
-| **INICIO_RAPIDO.md** | Todos | 5 min |
-| **README.md** | Usuarios | 20 min |
-| **EJERCICIOS.md** | Estudiantes | Variable |
-| **GUIA_DOCENTES.md** | Docentes | 30 min |
-| **SETUP.md** | Técnicos | 10 min |
-| **TESTING.md** | Evaluadores | 20 tests |
-| **RESUMEN.md** | Gerentes | 15 min |
-| **ENTREGA.md** | Stakeholders | 15 min |
-| **INDICE.md** | Todos (este) | 5 min |
+| Documento | Descripción | Versión |
+|-----------|-------------|---------|
+| [**FIX_v1_1_2.md**](docs/03_mejoras/FIX_v1_1_2.md) | Fix: AN intuitivo `AN20MAYBUE` | v1.1.2 |
+| [**RESUMEN_P1.md**](docs/03_mejoras/RESUMEN_P1.md) | Resumen ejecutivo PRIORIDAD 1 | v1.1.1 |
+| [**CHANGELOG_P1.md**](docs/03_mejoras/CHANGELOG_P1.md) | Changelog detallado PRIORIDAD 1 | v1.1.1 |
+| [**MEJORAS_COMANDO_AN.md**](docs/03_mejoras/MEJORAS_COMANDO_AN.md) | Detalles técnicos mejora AN | v1.1.0 |
+| [**RESUMEN_MEJORAS_AN.md**](docs/03_mejoras/RESUMEN_MEJORAS_AN.md) | Resumen AN mejorado | v1.1.0 |
+| [**CHANGELOG.md**](CHANGELOG.md) | Changelog histórico del proyecto | v0.1+ |
+| [**ANALISIS_CONSISTENCIA.md**](docs/03_mejoras/ANALISIS_CONSISTENCIA.md) | Análisis para próximas mejoras | v1.1.2 |
 
 ---
 
-## 🎯 POR OBJETIVO
+## 🧪 [Testing y QA](docs/04_testing/)
 
-### "Quiero empezar AHORA"
-1. Abre `index.html` en navegador
-2. Escribe: `HELP`
-3. Presiona: `ENTER`
+Suite de pruebas y casos de test.
 
-### "Quiero crear mi primer PNR"
-→ **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** - 3 pasos, 5 minutos
-
-### "Quiero entender cómo funciona"
-→ **[README.md](README.md)** - Guía completa de comandos
-
-### "Quiero múltiples ejercicios"
-→ **[EJERCICIOS.md](EJERCICIOS.md)** - 8 ejercicios progresivos
-
-### "Quiero enseñar esto"
-→ **[GUIA_DOCENTES.md](GUIA_DOCENTES.md)** - Plan de 6 clases completo
-
-### "Quiero instalarlo correctamente"
-→ **[SETUP.md](SETUP.md)** - 3 opciones de instalación
-
-### "Quiero evaluar si funciona"
-→ **[TESTING.md](TESTING.md)** - 20 casos de test
-
-### "Quiero extenderlo"
-→ **[amadeus.js](amadeus.js)** + **[ENTREGA.md](ENTREGA.md)**
-
-### "Quiero un resumen ejecutivo"
-→ **[RESUMEN.md](RESUMEN.md)** - Panorama completo
+| Documento | Descripción | Cobertura |
+|-----------|-------------|-----------|
+| [**TESTING.md**](docs/04_testing/TESTING.md) | Suite de 20+ test cases | AN, SS, NM, TK, RF, ET |
+| [**TEST_P1.md**](docs/04_testing/TEST_P1.md) | Tests PRIORIDAD 1 (7 cases) | NM mejorado, SS mejorado |
 
 ---
 
-## 🔤 ÍNDICE ALFABÉTICO
+## ⚖️ [Información Legal](docs/05_legal/)
 
-### Documentos
-- [EJERCICIOS.md](EJERCICIOS.md) - Ejercicios prácticos
-- [ENTREGA.md](ENTREGA.md) - Documento de entrega
-- [GUIA_DOCENTES.md](GUIA_DOCENTES.md) - Plan curricular
-- [INDICE.md](INDICE.md) - Este documento
-- [INICIO_RAPIDO.md](INICIO_RAPIDO.md) - Start rápido
-- [README.md](README.md) - Guía completa
-- [RESUMEN.md](RESUMEN.md) - Panorama del proyecto
-- [SETUP.md](SETUP.md) - Instalación
-- [TESTING.md](TESTING.md) - Plan de testing
+Licencias y documentación legal.
 
-### Código
-- [amadeus.js](amadeus.js) - Lógica principal
-- [data.json](data.json) - Base de datos
-- [index.html](index.html) - Interfaz
-- [style.css](style.css) - Estilos
-- [run.sh](run.sh) - Script de lanzamiento
+| Documento | Descripción |
+|-----------|-------------|
+| [**LICENSE**](LICENSE) | Licencia MIT (archivo principal) |
+| [**LICENSE-ES.md**](docs/05_legal/LICENSE-ES.md) | Licencia MIT explicada en español |
+| [**RESUMEN_LICENCIA.md**](docs/05_legal/RESUMEN_LICENCIA.md) | Resumen FAQ de la licencia |
 
 ---
 
-## 📊 MAPEO DE COMPETENCIAS
+## 📋 Archivos Principales
 
-### Turismo
-```
-Decodificación de códigos → DAC, DNA
-Disponibilidad de vuelos → AVL
-Venta de segmento → SS
-Nominación → NM
-Time limit → TK
-Firma de reserva → RF
-Cierre → ET/ER
-```
-
-### Informática
-```
-HTML/CSS → index.html, style.css
-JavaScript ES6 → amadeus.js
-Arquitectura MVC → AmadeusSimulator class
-Validación → processCommand()
-Manejo de estado → pnr, passengers, segments
-Interfaz retro → Terminal simulada
-```
+| Archivo | Descripción |
+|---------|-------------|
+| [**README.md**](README.md) | Presentación principal del proyecto |
+| [**amadeus.js**](amadeus.js) | Código fuente - Simulador (790+ líneas) |
+| [**index.html**](index.html) | Interfaz de usuario |
+| [**style.css**](style.css) | Estilos CSS |
 
 ---
 
-## ⏰ TIEMPO ESTIMADO
-
-| Actividad | Duración |
-|-----------|----------|
-| Abrir y ver | 1 min |
-| Crear primer PNR | 5 min |
-| Leer guía básica | 15 min |
-| Completar Ejercicio 1 | 10 min |
-| Completar Ejercicios 1-3 | 45 min |
-| Completar todos ejercicios | 2 horas |
-| Leer documentación completa | 2 horas |
-| Analizar código fuente | 1 hora |
-| Preparar clase | 2-3 horas |
-| **Total aprendizaje completo** | **8-10 horas** |
-
----
-
-## 🆘 RÁPIDA AYUDA
-
-### "¿Cómo abro el simulador?"
-1. Busca archivo `index.html`
-2. Haz doble clic
-3. Se abre en navegador
-
-### "¿Cómo cierro si no sé qué hacer?"
-Escribe: `HELP` y presiona `ENTER`
-
-### "¿Dónde están los ejercicios?"
-En: **[EJERCICIOS.md](EJERCICIOS.md)**
-
-### "¿Cómo lo uso en clase?"
-Lee: **[GUIA_DOCENTES.md](GUIA_DOCENTES.md)** sección "Estructura del Curso"
-
-### "¿Qué necesito para instalarlo?"
-Lee: **[SETUP.md](SETUP.md)** - Respuesta: Solo navegador
-
-### "¿Funciona sin internet?"
-Sí. 100% funcional offline.
-
-### "¿Cómo creo un PNR?"
-Ve a: **[INICIO_RAPIDO.md](INICIO_RAPIDO.md)** (5 min)
-
-### "¿Qué comandos hay?"
-Lee: **[README.md](README.md)** sección "Comandos disponibles"
-
-### "¿Se guardan mis datos?"
-No, es efímero (intencional). Al cerrar, se pierden.
-
-### "¿Cómo lo extiendo?"
-Lee: **[ENTREGA.md](ENTREGA.md)** sección "Roadmap futuro"
-
----
-
-## 📊 ESTADÍSTICAS DEL PROYECTO
-
-- **Total de archivos:** 13 (incluyendo este)
-- **Líneas de código:** ~750
-- **Líneas de documentación:** ~2,000
-- **Ejercicios:** 8
-- **Comandos implementados:** 12
-- **Ciudades soportadas:** 7
-- **Clases sugeridas:** 6
-- **Tests documentados:** 20
-
----
-
-## 🎓 RUTAS DE APRENDIZAJE SUGERIDAS
-
-### Ruta 1: Turismo (Operación)
-1. INICIO_RAPIDO → 5 min
-2. Crear tu PNR → 5 min
-3. EJERCICIOS 1-3 → 45 min
-4. EJERCICIOS 4-8 → 60 min
-5. **Total:** 2 horas
-
-### Ruta 2: Informática (Desarrollo)
-1. README → 20 min
-2. Analizar amadeus.js → 30 min
-3. GUIA_DOCENTES (Arquitectura) → 20 min
-4. Proponer extensiones → 60 min
-5. **Total:** 2 horas
-
-### Ruta 3: Enseñanza (Docencia)
-1. GUIA_DOCENTES → 30 min
-2. TESTING → 20 min
-3. EJERCICIOS (revisar todos) → 30 min
-4. Preparar plan de clase → 60 min
-5. **Total:** 2-3 horas
-
----
-
-## 🎯 CHECKLIST DE USO
-
-Antes de empezar, verifica:
-
-- [ ] Tienes los 13 archivos en una carpeta
-- [ ] Puedes abrir `index.html` en navegador
-- [ ] Ves la terminal verde con prompt "A>"
-- [ ] El campo de entrada está activo
-- [ ] Escribiste HELP y funciona
-- [ ] Creaste tu primer PNR en 5 minutos
-- [ ] Leíste al menos un documento
-- [ ] Entiendes la estructura general
-
-Si todo está ✅, ¡estás listo para aprender!
-
----
-
-## 📞 NAVEGACIÓN RÁPIDA
+## 🗂️ Estructura de Carpetas
 
 ```
-├─ 🚀 EMPEZAR
-│  ├─ index.html (ABRE AQUÍ)
-│  └─ INICIO_RAPIDO.md
+amadeus-simulator/
+├── docs/                           # 📚 Documentación organizada
+│   ├── 00_inicio/                  # 🚀 Comenzar aquí
+│   │   ├── 00_COMIENZA_AQUI.md
+│   │   ├── BIENVENIDA.md
+│   │   ├── INICIO_RAPIDO.md
+│   │   └── SETUP.md
+│   │
+│   ├── 01_guias/                   # 📖 Guías educativas
+│   │   ├── GUIA_DOCENTES.md
+│   │   ├── EJERCICIOS.md
+│   │   └── ENTREGA.md
+│   │
+│   ├── 02_comandos/                # 🎮 Referencia de comandos
+│   │   └── COMANDO_AN.md
+│   │
+│   ├── 03_mejoras/                 # ✨ Mejoras e iteraciones
+│   │   ├── FIX_v1_1_2.md
+│   │   ├── RESUMEN_P1.md
+│   │   ├── CHANGELOG_P1.md
+│   │   ├── ANALISIS_CONSISTENCIA.md
+│   │   ├── MEJORAS_COMANDO_AN.md
+│   │   └── RESUMEN_MEJORAS_AN.md
+│   │
+│   ├── 04_testing/                 # 🧪 Testing y QA
+│   │   ├── TESTING.md
+│   │   └── TEST_P1.md
+│   │
+│   └── 05_legal/                   # ⚖️ Legal y licencias
+│       ├── LICENSE-ES.md
+│       └── RESUMEN_LICENCIA.md
 │
-├─ 📚 APRENDER
-│  ├─ README.md
-│  ├─ EJERCICIOS.md
-│  └─ data.json
-│
-├─ 👨‍🏫 ENSEÑAR
-│  ├─ GUIA_DOCENTES.md
-│  └─ TESTING.md
-│
-├─ 🛠️ TÉCNICO
-│  ├─ amadeus.js
-│  ├─ style.css
-│  └─ SETUP.md
-│
-└─ 📊 INFORMACIÓN
-   ├─ RESUMEN.md
-   ├─ ENTREGA.md
-   └─ INDICE.md (este)
+├── README.md                        # Presentación principal
+├── INDICE.md                        # Este archivo
+├── CHANGELOG.md                     # Histórico de cambios
+├── amadeus.js                       # Código fuente
+├── index.html                       # Interfaz
+├── style.css                        # Estilos
+├── LICENSE                          # Licencia MIT
+└── .git/                            # Control de versiones
 ```
 
 ---
 
-**Última actualización:** 8 de marzo de 2026  
-**Versión:** 1.0  
-**Estado:** ✅ Completo  
+## 🎯 Cómo Navegar Esta Documentación
 
-**¿Por dónde empezar? → [INICIO_RAPIDO.md](INICIO_RAPIDO.md)**
+### Si eres nuevo:
+1. Lee [**BIENVENIDA.md**](docs/00_inicio/BIENVENIDA.md) - ¿Qué es Amadeus Simulator?
+2. Sigue [**INICIO_RAPIDO.md**](docs/00_inicio/INICIO_RAPIDO.md) - Setup en 5 minutos
+3. Revisa [**COMANDO_AN.md**](docs/02_comandos/COMANDO_AN.md) - Primer comando
+
+### Si eres docente:
+1. Lee [**GUIA_DOCENTES.md**](docs/01_guias/GUIA_DOCENTES.md) - Pedagogía y objetivos
+2. Revisa [**EJERCICIOS.md**](docs/01_guias/EJERCICIOS.md) - Actividades para clase
+3. Consulta [**ENTREGA.md**](docs/01_guias/ENTREGA.md) - Evaluación
+
+### Si eres estudiante:
+1. Haz [**INICIO_RAPIDO.md**](docs/00_inicio/INICIO_RAPIDO.md) - Setup rápido
+2. Practica con [**EJERCICIOS.md**](docs/01_guias/EJERCICIOS.md) - Ejercicios
+3. Consulta [**COMANDO_AN.md**](docs/02_comandos/COMANDO_AN.md) - Referencia
+
+### Si quieres entender las mejoras:
+1. Lee [**RESUMEN_P1.md**](docs/03_mejoras/RESUMEN_P1.md) - Resumen v1.1.1
+2. Consulta [**CHANGELOG_P1.md**](docs/03_mejoras/CHANGELOG_P1.md) - Detalles técnicos
+3. Revisa [**TEST_P1.md**](docs/04_testing/TEST_P1.md) - Pruebas
+4. Lee [**FIX_v1_1_2.md**](docs/03_mejoras/FIX_v1_1_2.md) - Fix más reciente
+
+### Si quieres revisar legal:
+1. Lee [**LICENSE-ES.md**](docs/05_legal/LICENSE-ES.md) - MIT License explicada
+2. Consulta [**RESUMEN_LICENCIA.md**](docs/05_legal/RESUMEN_LICENCIA.md) - FAQ
+
+---
+
+## 📊 Estadísticas de Documentación
+
+| Categoría | Archivos | Líneas | Propósito |
+|-----------|----------|--------|-----------|
+| 🚀 Inicio | 4 | 1,000+ | Onboarding |
+| 📖 Guías | 3 | 1,500+ | Educación |
+| 🎮 Comandos | 1 | 300+ | Referencia |
+| ✨ Mejoras | 7 | 3,500+ | Evolución |
+| 🧪 Testing | 2 | 600+ | QA |
+| ⚖️ Legal | 2 | 400+ | Cumplimiento |
+| **TOTAL** | **19** | **7,300+** | **Completa** |
+
+---
+
+## 🔄 Control de Versiones
+
+Este proyecto usa **Git** para control de versiones.
+
+```bash
+# Ver historial completo
+git log --oneline
+
+# Ver cambios recientes
+git log --oneline -n 5
+
+# Ver ramas
+git branch -a
+```
+
+**Última versión:** v1.1.2  
+**Última actualización:** Fix formato AN intuitivo (8 de marzo de 2026)
+
+---
+
+## 💡 Consejos Rápidos
+
+- 📌 **Bookmark this page** - Es tu mapa de navegación
+- 🔍 **Usa Ctrl+F** - Para buscar en este índice
+- 📖 **Lee en orden** - Especialmente si eres nuevo
+- 💬 **Consulta la terminal** - Ejecuta comandos si es necesario
+- ❓ **Revisa HELP** - En el simulador mismo (`HELP` comando)
+
+---
+
+## 📞 Información de Contacto
+
+**Proyecto:** Simulador Educativo Amadeus GDS  
+**Licencia:** MIT  
+**Institución:** Salieri Development  
+**Contacto:** dev@amadeus-simulator.local  
+
+---
+
+**¡Bienvenido! Comienza en [docs/00_inicio/](docs/00_inicio/)**

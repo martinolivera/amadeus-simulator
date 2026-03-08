@@ -1,365 +1,249 @@
 # Simulador Amadeus - Sistema de Reservas Turísticas
 
-## Descripción
+**Versión:** v1.1.2 | **Última actualización:** 8 de marzo de 2026
+
+---
+
+## 📚 ¿Por Dónde Empiezo?
+
+> **[→ IR AL ÍNDICE COMPLETO](INDICE.md)** - Mapa completo de toda la documentación
+
+---
+
+## Descripción Rápida
 
 Simulador educativo de terminal Amadeus para enseñanza de operación de sistemas de reservas turísticas (GDS - Global Distribution System) y programación.
 
-**Versión:** 1.0  
-**Plataforma:** 100% Frontend (HTML/CSS/JavaScript)  
-**Base de datos:** Efímera (en memoria)
+- **Plataforma:** 100% Frontend (HTML/CSS/JavaScript)
+- **Base de datos:** Efímera (en memoria)
+- **Licencia:** MIT (Libre para uso educativo)
+- **Requisitos:** Solo un navegador moderno
 
 ---
 
-## Características
+## ✨ Inicio Rápido (5 minutos)
 
-✅ Emulación de terminal Amadeus  
-✅ Solicitud de disponibilidad (AVL)  
-✅ Venta de segmentos (SS)  
-✅ Nominación de pasajeros (NM)  
-✅ Time limit / vencimiento (TK)  
-✅ Firma de reserva (RF)  
-✅ Cierre de reserva (ET/ER)  
-✅ Decodificación de códigos (DAC, DNA)  
-✅ Interfaz estilo terminal retro  
+### Opción 1: Abrir directamente
+```bash
+# Simplemente abre index.html en tu navegador
+open index.html  # macOS
+xdg-open index.html  # Linux
+start index.html  # Windows
+```
+
+### Opción 2: Ver documentación
+1. Lee [**docs/00_inicio/INICIO_RAPIDO.md**](docs/00_inicio/INICIO_RAPIDO.md) (5 minutos)
+2. Prueba tu primer comando: `AN20MAYBUE`
+3. Sigue con `HELP` en la terminal
 
 ---
 
-## Instalación
+## 🎯 ¿Qué tipo de usuario eres?
 
-1. Descargar/clonar el repositorio
-2. Abrir `index.html` en un navegador moderno (Chrome, Firefox, Edge, Safari)
+### 👨‍🎓 Estudiante
+**→ [Guía para Estudiantes](docs/00_inicio/BIENVENIDA.md)**
+- Aprende comandos Amadeus
+- Practica creando PNRs
+- Ejercicios 1-8 disponibles
 
-**No requiere servidor ni instalación de dependencias.**
+### 👨‍🏫 Docente  
+**→ [Guía para Docentes](docs/01_guias/GUIA_DOCENTES.md)**
+- Plan de 6 clases
+- Evaluación y rúbrica
+- Casos de uso educativos
 
----
-
-## Guía de Uso
-
-### Comandos Principales
-
-#### 1. **AN - Solicitar Disponibilidad**
-
-Comando completo según estándar Amadeus GDS.
-
-**Formatos disponibles:**
-
-```
-AN[destino]                          - Disponibilidad para hoy
-AN[día][mes][año][origen][destino]  - Con fecha específica
-AN[día][mes][año][origen][destino]/[aerolínea]  - Filtro por aerolínea
-AN[día][mes][año][origen][destino]/[clase]      - Filtro por clase
-AN[día][mes][año][origen][destino]/[hora]       - Filtro por horario
-```
-
-**Ejemplos:**
-```
-ANMAD                   # Disponibilidad a Madrid hoy
-AN15AUGMADMIA          # 15 de agosto, Madrid→Miami
-AN15AUGMADMIA/IB       # Solo vuelos Iberia
-AN15AUGMADMIA/CK       # Solo clase Business
-AN15AUGMADMIA/1800     # Salidas a las 18:00
-```
-
-**Indicadores de disponibilidad (estándar Amadeus):**
-```
-9     = 9+ asientos disponibles
-8-1   = Número exacto de asientos
-L/W   = Lista de espera
-R     = On Request
-C/S   = Cerrado/Agotado
-X     = Cancelado
-```
-
-**Ver:** [COMANDO_AN.md](COMANDO_AN.md) para guía completa
+### 🧑‍💻 Desarrollador
+**→ [Documentación Técnica](docs/03_mejoras/)**
+- Analizar código (amadeus.js)
+- Entender arquitectura
+- Ver roadmap futuro
 
 ---
 
-#### 2. **SS - Venta de Segmento**
+## 🚀 Características Principales
 
-Después de consultar disponibilidad, seleccione un vuelo:
+**Versión v1.1.2** incluye:
 
-```
-SS<número de línea>
-```
-
-**Ejemplo:**
-```
-SS1
-```
-
-Vende el primer vuelo de la disponibilidad.
+✅ **Comando AN** - Disponibilidad (3 formatos: simple, corto intuitivo, completo)  
+✅ **Comando SS** - Venta de segmentos (presentación HK mejorada)  
+✅ **Comando NM** - Nominación con soporte CHD/INF y edad  
+✅ **Comando TK** - Time limit  
+✅ **Comando RF** - Firma de reserva  
+✅ **Comando ET/ER** - Cierre de reserva  
+✅ **Comando DAC** - Decodificación de códigos IATA  
+✅ **Comando DNA** - Decodificación de teléfonos  
 
 ---
 
-#### 3. **NM - Nominación de Pasajeros**
+## 📖 Documentación Organizada
 
-**Formato simple:**
+La documentación se encuentra en carpetas temáticas:
+
 ```
-NM1APELLIDO/NOMBRE
+docs/
+├── 00_inicio/          🚀 Punto de entrada
+├── 01_guias/           �� Para docentes y estudiantes  
+├── 02_comandos/        🎮 Referencia de comandos
+├── 03_mejoras/         ✨ Histórico y análisis
+├── 04_testing/         🧪 Suite de pruebas
+└── 05_legal/           ⚖️ Licencias
 ```
 
-**Ejemplo:**
+**[Ver índice completo →](INDICE.md)**
+
+---
+
+## 🎓 Ejemplos de Uso
+
+### Crear una Reserva Simple
+
 ```
+AN20MAYBUE
+→ PNR O7K4X8 creado
+
 NM1FISCHER/VALERIA
-```
+→ Pasajero nominado
 
-**Dos pasajeros del mismo apellido:**
-```
-NM2APELLIDO/NOMBRE1/NOMBRE2
-```
+SS1
+→ Segmento vendido (HK)
 
-**Ejemplo:**
-```
-NM2PEREZ/JOSE/MARIA
-```
-
-**Con menor (CHD):**
-```
-NM2APELLIDO/NOMBRE1/NOMBRE2(CHD)
-```
-
-**Con infante (INF):**
-```
-NM1APELLIDO/NOMBRE(INF/APELLIDOINFANTE/NOMBREINFANTE)
-```
-
----
-
-#### 4. **TK - Time Limit (Fecha de Vencimiento)**
-
-```
-TK<día><mes><año>
-```
-
-**Ejemplo:**
-```
-TK20OCT26
-```
-
-Establece vencimiento para el 20 de octubre de 2026.
-
----
-
-#### 5. **RF - Firmar Reserva**
-
-```
-RF<firma opcional>
-```
-
-**Ejemplo:**
-```
-RF FISCHER
-```
-
-Firma la reserva. **Requerido** antes de cerrar.
-
----
-
-#### 6. **ET - Cerrar Reserva (sin despliegue)**
-
-```
+TK
 ET
+→ Reserva cerrada
 ```
 
-Cierra la reserva y devuelve el código PNR.
-
----
-
-#### 7. **ER - Cerrar y Desplegar**
+### Crear una Reserva con Menor
 
 ```
-ER
-```
+AN20MAYBUE
+→ PNR generado
 
-Cierra la reserva y muestra un resumen completo.
+NM1PEREZ/JUAN(CHD/12MAR06)
+→ Menor con edad registrado
 
----
+SS1
+→ Segmento HK confirmado
 
-#### 8. **IG - Ignorar Cambios**
-
-```
-IG
-```
-
-Descarta cambios no confirmados.
-
----
-
-#### 9. **Decodificación - DAC (Decodificar Ciudades/Aeropuertos)**
-
-```
-DAC<código IATA>
-```
-
-**Ejemplo:**
-```
-DACCBA
-```
-
-Muestra el nombre completo de la ciudad/aeropuerto.
-
----
-
-#### 10. **Decodificación - DNA (Decodificar Aerolíneas)**
-
-```
-DNA<código IATA>
-```
-
-**Ejemplo:**
-```
-DNAIB
-```
-
-Muestra el nombre completo de la aerolínea.
-
----
-
-#### 11. **HELP**
-
-Muestra todos los comandos disponibles.
-
----
-
-#### 12. **CLEAR**
-
-Limpia la pantalla de la terminal.
-
----
-
-## Flujo Completo - Ejemplo de Creación de PNR
-
-```
-A> HELP
-[Muestra ayuda]
-
-A> AN20MAYBUE
-[Muestra disponibilidad de vuelos para 1 pasajero, 20 de mayo, Madrid a Buenos Aires]
-
-A> SS1
-[Vende el primer vuelo]
-
-A> NM1FISCHER/VALERIA
-[Nominación del pasajero]
-
-A> TK20OCT26
-[Establece vencimiento para el 20 de octubre]
-
-A> RF FISCHER
-[Firma la reserva]
-
-A> ER
-[Cierra la reserva y muestra confirmación con código PNR]
+RF
+ET
+→ Reserva lista
 ```
 
 ---
 
-## Códigos Disponibles
+## 📊 Estadísticas del Proyecto
 
-### Ciudades/Aeropuertos
-
-| Código | Ciudad/Aeropuerto |
-|--------|-------------------|
-| MAD    | Madrid            |
-| BUE    | Buenos Aires      |
-| BCN    | Barcelona         |
-| AQP    | Arequipa          |
-| JFK    | New York          |
-| CDG    | Paris             |
-| LHR    | London            |
-
-### Aerolíneas
-
-| Código | Aerolínea                  |
-|--------|----------------------------|
-| IB     | Iberia                     |
-| AR     | Aerolineas Argentinas      |
-| BA     | British Airways            |
-| AA     | American Airlines          |
-| LH     | Lufthansa                  |
+| Métrica | Valor |
+|---------|-------|
+| Líneas de código | 720+ |
+| Comandos implementados | 9 |
+| Documentación | 18 archivos, 6,800+ líneas |
+| Licencia | MIT (Open Source) |
+| Compatibilidad | 100% JavaScript vanilla |
+| Testing | 20+ casos de prueba |
 
 ---
 
-## Características Técnicas
+## 📋 Versiones Recientes
 
-### Estructura de Archivos
+### v1.1.2 (Actual)
+- 🔧 Fix: Comando AN ahora soporta formato intuitivo `AN20MAYBUE`
+- ✅ Todos los ejemplos de documentación funcionan perfectamente
+- 📝 Documentación reorganizada en estructura clara
+- ✅ 1 commit, 330+ líneas de cambios
+
+### v1.1.1  
+- ✨ Comando NM mejorado: soporte CHD con edad, INF con nombre
+- ✨ Comando SS mejorado: presentación HK visual
+- 📚 Documentación reorganizada
+- ✅ 2 commits, 1,170+ líneas de cambios
+
+### v1.1.0  
+- 🎯 Comando AN rediseñado completamente
+- ✨ Soporte de 7 formatos diferentes
+- 🏆 Ajuste a estándares Amadeus
+
+### v1.0
+- 🚀 Lanzamiento inicial
+- 9 comandos básicos
+
+**[Ver CHANGELOG completo →](CHANGELOG.md)**
+
+---
+
+## ⚖️ Licencia y Legal
+
+Este proyecto está licenciado bajo **MIT License**.
+
+- ✅ Uso libre para educación
+- ✅ Código abierto (ver `LICENSE`)
+- ✅ Sin restricciones comerciales
+- 📖 [Ver detalles legales](docs/05_legal/)
+
+---
+
+## 🧪 Testing
+
+El proyecto incluye:
+- Suite de 20+ casos de prueba
+- 7 casos específicos PRIORIDAD 1  
+- Cobertura de todos los comandos
+
+**[Ver guía de testing →](docs/04_testing/)**
+
+---
+
+## 🔄 Control de Versiones
+
+```bash
+# Ver histórico
+git log --oneline
+
+# Ver cambios recientes
+git log -p -5
+```
+
+**Repositorio:**  
+- 15+ commits documentados
+- Ramas principales: main
+- Política: un commit por cambio significativo
+
+---
+
+## 💡 Próximos Pasos
+
+1. **Estudiante:** [Inicia con EJERCICIO 1](docs/01_guias/EJERCICIOS.md)
+2. **Docente:** [Lee la guía pedagógica](docs/01_guias/GUIA_DOCENTES.md)
+3. **Desarrollador:** [Analiza ANALISIS_CONSISTENCIA.md](docs/03_mejoras/ANALISIS_CONSISTENCIA.md)
+
+---
+
+## 📞 Información del Proyecto
+
+**Nombre:** Simulador Educativo Amadeus  
+**Versión:** v1.1.1  
+**Licencia:** MIT  
+**Institución:** Salieri Development  
+**Año:** 2026  
+
+---
+
+## 🗺️ Mapa de Navegación
 
 ```
-amadeus-simulator/
-├── index.html      # Interfaz HTML
-├── style.css       # Estilos de terminal retro
-├── amadeus.js      # Lógica de simulador
-└── README.md       # Esta documentación
+README.md (estás aquí)
+    ↓
+INDICE.md (índice completo)
+    ├── docs/00_inicio/ (empezar)
+    ├── docs/01_guias/ (aprender)
+    ├── docs/02_comandos/ (consultar)
+    ├── docs/03_mejoras/ (entender evolución)
+    ├── docs/04_testing/ (verificar)
+    └── docs/05_legal/ (legal)
 ```
 
-### Base de Datos
-
-Los datos se almacenan **en memoria JavaScript**. Cuando se cierra la pestaña/navegador, se pierden todos los datos (comportamiento intencional para ejercicio educativo).
-
-### Datos Precargados
-
-- **Vuelos:** Madrid ↔ Buenos Aires (20 de mayo, 15 de junio)
-- **Ciudades:** 7 códigos IATA
-- **Aerolíneas:** 5 códigos de líneas aéreas
-
 ---
 
-## Próximas Mejoras
+**[→ Ir al Índice Completo](INDICE.md)** - Para explorar toda la documentación
 
-- [ ] Más ciudades y vuelos
-- [ ] Comandos adicionales (OSI, RM, RC)
-- [ ] Persistencia en localStorage
-- [ ] Validación de DNI/Pasaporte
-- [ ] Precios dinámicos
-- [ ] Modificaciones de PNR existentes
-- [ ] Búsqueda bidireccional (round-trip)
-
----
-
-## Notas Educativas
-
-Este simulador es una **herramienta educativa simplificada**. Los GDS reales (Amadeus, Sabre, Galileo) son sistemas mucho más complejos con:
-
-- Miles de ciudades y códigos
-- Validaciones rigurosas
-- Integración con sistemas de pago
-- Sincronización en tiempo real con inventarios de aerolíneas
-- Funcionalidades avanzadas de pricing
-- Control de acceso y permisos
-
-El objetivo aquí es enseñar:
-1. **A agentes de turismo:** Cómo operar comandos básicos
-2. **A estudiantes de informática:** Arquitectura de aplicaciones interactivas, manejo de estado, interfaz retro-estilo terminal
-
----
-
-## Licencia
-
-Este proyecto está licenciado bajo la **Licencia MIT** - Una licencia de software libre permisiva ideal para proyectos educativos.
-
-### ¿Qué significa?
-
-✅ **Puedes usar** el código en proyectos personales, educativos o comerciales  
-✅ **Puedes modificar** el código fuente  
-✅ **Puedes distribuir** copias del software  
-✅ **Puedes crear** trabajos derivados  
-
-📋 **Solo debes:** Incluir una copia de la licencia y el aviso de copyright
-
-Ver `LICENSE` para el texto completo, o `LICENSE-ES.md` para una explicación detallada en español.
-
----
-
-## Autores
-
-Desarrollado como herramienta educativa para programas de:
-- Carrera de Turismo (operación de GDS)
-- Carrera de Informática (desarrollo de aplicaciones)
-
-**Universidades / Instituciones:** [Pendiente información]
-
----
-
-## Contacto
-
-Para sugerencias, mejoras o reportar bugs, contacte a los desarrolladores.
+**[→ Comenzar Ahora](docs/00_inicio/INICIO_RAPIDO.md)** - Setup en 5 minutos

@@ -202,16 +202,14 @@ GENERAL:
         /**
          * Comando AN - Solicitud de Disponibilidad
          * Formatos soportados según manual Amadeus:
-         * - AN[destino] - disponibilidad para hoy (ej: ANMAD)
-         * - AN[día][mes][destino] - con fecha, origen=MAD por defecto (ej: AN20MAYBUE)
-         * - AN[día][mes][año][origen][destino] - completo (ej: AN20MAY26MADBUE)
-         * - AN[día][mes][año][origen][destino]/[filtro] - con filtro (ej: AN20MAY26MADBUE/IB)
+         * - AN[día][mes][destino] - con fecha, origen y destino (ej: AN20MAYBUE = 20 mayo MAD→BUE)
+         * - AN[día][mes][año][origen][destino] - formato completo (ej: AN20MAY26MADBUE)
+         * - AN[día][mes][origen][destino]/[filtro] - con filtro (ej: AN20MAYBUE/IB)
          */
 
         // Expresión regular flexible para múltiples formatos
         const regexComplete = /^AN(\d{2})([A-Z]{3})(\d{2})?([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;
         const regexShort = /^AN(\d{2})([A-Z]{3})([A-Z]{3})(?:\/(.+))?$/;  // AN[día][mes][destino] con MAD por defecto
-        const regexSimple = /^AN([A-Z]{3})$/;
         
         let match = null;
         let numPax = 1;
@@ -221,7 +219,7 @@ GENERAL:
         let filter = null;
         let filterType = null;
 
-        // Intentar formatos en orden: completo, corto, simple
+        // Intentar formatos en orden: completo, corto
         match = command.match(regexComplete);
         if (match) {
             // Formato: AN[día][mes][año][origen][destino] - COMPLETO
@@ -243,21 +241,12 @@ GENERAL:
                 destination = match[3];
                 filter = match[4];
             } else {
-                match = command.match(regexSimple);
-                if (match) {
-                    // Formato: AN[destino] - disponibilidad para hoy
-                    destination = match[1];
-                    origin = 'MAD'; // Asume origen Madrid (ciudad hub)
-                    dateStr = 'HOY'; // Hoy
-                } else {
-                    this.addOutput('error', 'ERROR: Formato incorrecto.');
-                    this.addOutput('error', 'Formatos válidos:');
-                    this.addOutput('error', '  ANMAD              - Disponibilidad a MAD hoy');
-                    this.addOutput('error', '  AN20MAYBUE         - 20 mayo MAD→BUE');
-                    this.addOutput('error', '  AN20MAY26MADBUE    - 20 mayo 2026 MAD→BUE (completo)');
-                    this.addOutput('error', '  AN20MAYBUE/IB      - Con filtro (aerolínea, clase, hora)');
-                    return;
-                }
+                this.addOutput('error', 'ERROR: Formato incorrecto.');
+                this.addOutput('error', 'Formatos válidos:');
+                this.addOutput('error', '  AN[día][mes][destino]                 (ej: AN20MAYBUE)');
+                this.addOutput('error', '  AN[día][mes][año][origen][destino]    (ej: AN20MAY26MADBUE)');
+                this.addOutput('error', '  AN[día][mes][destino]/[filtro]        (ej: AN20MAYBUE/IB)');
+                return;
             }
         }
 
