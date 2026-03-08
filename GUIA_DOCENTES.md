@@ -1,5 +1,7 @@
 # Guía para Docentes - Simulador Amadeus
 
+> **Licencia:** MIT | **Versión:** 1.0.0 | **Actualizado:** 8 de marzo de 2026
+
 ## Descripción General
 
 El **Simulador Amadeus** es una herramienta educativa interactiva diseñada para enseñar:

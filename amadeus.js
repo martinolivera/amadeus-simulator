@@ -1,5 +1,21 @@
 /**
  * SIMULADOR AMADEUS - SISTEMA DE RESERVAS TURÍSTICAS
+ * 
+ * Copyright (c) 2026 Salieri Development Team
+ * Licencia: MIT (https://opensource.org/licenses/MIT)
+ * 
+ * Este archivo contiene la lógica principal del simulador Amadeus,
+ * emulando los comandos y funcionalidades básicas de un GDS real
+ * (Global Distribution System) para fines educativos.
+ * 
+ * Características principales:
+ * - Solicitud de disponibilidad de vuelos (AN/AVL)
+ * - Venta de segmentos (SS)
+ * - Nominación de pasajeros (NM)
+ * - Gestión de time limits (TK)
+ * - Firma y cierre de reservas (RF, ET, ER)
+ * - Decodificación de códigos (DAC, DNA)
+ * 
  * Emulador educativo de terminal de GDS
  * v1.0
  */

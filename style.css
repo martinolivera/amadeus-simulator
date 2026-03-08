@@ -1,3 +1,12 @@
+/*
+    Simulador Amadeus - Sistema de Reservas Turísticas
+    Copyright (c) 2026 Salieri Development Team
+    Licencia: MIT (https://opensource.org/licenses/MIT)
+    
+    Estilos para la interfaz de terminal retro del simulador Amadeus.
+    Proporciona una experiencia visual de terminal VT100 de los años 80-90.
+*/
+
 /* ESTILOS GENERALES */
 * {
     margin: 0;

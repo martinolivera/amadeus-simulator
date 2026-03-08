@@ -316,7 +316,18 @@ El objetivo aquí es enseñar:
 
 ## Licencia
 
-Educativo - Uso libre para fines docentes.
+Este proyecto está licenciado bajo la **Licencia MIT** - Una licencia de software libre permisiva ideal para proyectos educativos.
+
+### ¿Qué significa?
+
+✅ **Puedes usar** el código en proyectos personales, educativos o comerciales  
+✅ **Puedes modificar** el código fuente  
+✅ **Puedes distribuir** copias del software  
+✅ **Puedes crear** trabajos derivados  
+
+📋 **Solo debes:** Incluir una copia de la licencia y el aviso de copyright
+
+Ver `LICENSE` para el texto completo, o `LICENSE-ES.md` para una explicación detallada en español.
 
 ---
 

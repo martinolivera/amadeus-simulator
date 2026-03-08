@@ -39,6 +39,11 @@ Todos los cambios notables en el Simulador Amadeus se documentan en este archivo
 - Resumen ejecutivo (`RESUMEN.md`)
 - Índice de documentación (`INDICE.md`)
 
+### Licencia
+- MIT License para máxima flexibilidad educativa
+- Explicación detallada de licencia en español (`LICENSE-ES.md`)
+- Headers de licencia en archivos fuente
+
 ### Tecnologías
 - HTML5 semántico
 - CSS3 con estilo retro terminal
